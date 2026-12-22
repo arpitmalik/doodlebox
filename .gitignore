@@ -33,3 +33,7 @@ photos/w/*
 .DS_Store
 .claude/
 .impeccable/
+!logo.png
+!apple-touch-icon.png
+!favicon.png
+!favicon-48.png

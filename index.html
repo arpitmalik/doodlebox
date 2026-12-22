@@ -6,7 +6,9 @@
 <title>Doodlebox — Handmade Gift Hampers, Candle Bouquets & Little Joys</title>
 <meta name="description" content="Doodlebox makes handmade gift hampers, candle bouquets, return favours and festive gifts, curated with love and shipped across India. Order on WhatsApp.">
 <link rel="canonical" href="https://doodlebox.co.in/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23F6D2D6'/%3E%3Ctext x='32' y='41' font-family='Georgia,serif' font-size='26' font-weight='700' text-anchor='middle' fill='%238E1042'%3EDB%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#8E1042">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://doodlebox.co.in/">
@@ -63,6 +65,9 @@
   .nav{display:flex;align-items:center;justify-content:space-between;height:74px;gap:20px}
   .logo{display:flex;align-items:center;gap:12px}
   .mono{width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FDEEEF,#F3C9CE);display:grid;place-items:center;font-family:"Cormorant Garamond",serif;font-weight:700;color:var(--rose-dark);font-size:1.25rem;box-shadow:inset 0 0 0 2px #fff,0 0 0 1px var(--gold-soft)}
+  img.mono{display:block;object-fit:cover;background:none;box-shadow:0 0 0 1px var(--gold-soft)}
+  header img.mono{width:58px;height:58px}
+  footer img.mono{width:64px;height:64px}
   .logo-text{font-family:"Cormorant Garamond",serif;font-size:1.55rem;font-weight:700;letter-spacing:.14em;color:var(--rose-dark)}
   .nav-links{display:flex;gap:24px;white-space:nowrap;font-size:.95rem;font-weight:500;color:var(--ink-soft)}
   .nav-links a:hover{color:var(--rose)}
@@ -263,6 +268,7 @@
     .logo{gap:8px}
     .logo-text{font-size:1.2rem;letter-spacing:.1em}
     .mono{width:38px;height:38px;font-size:1.05rem}
+    header img.mono{width:46px;height:46px}
     .grid{grid-template-columns:repeat(2,1fr);gap:12px}
     .card-body{padding:12px 10px 12px;gap:4px}
     .card h3{font-size:1.12rem}
@@ -303,7 +309,7 @@
 <header>
   <div class="wrap nav">
     <a href="#top" class="logo" aria-label="Doodlebox home">
-      <span class="mono">DB</span>
+      <img class="mono" src="logo.png" alt="" width="46" height="46">
       <span class="logo-text">DOODLEBOX</span>
     </a>
     <nav class="nav-links" id="navlinks">
@@ -705,7 +711,7 @@
   <div class="wrap">
     <div class="foot-grid">
       <div>
-        <div class="logo"><span class="mono">DB</span><span class="logo-text">DOODLEBOX</span></div>
+        <div class="logo"><img class="mono" src="logo.png" alt="" width="46" height="46"><span class="logo-text">DOODLEBOX</span></div>
         <p class="about">Gifts, décor &amp; more. Handmade hampers and little joys, curated with love to make your everyday extra special.</p>
       </div>
       <div>
