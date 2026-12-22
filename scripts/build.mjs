@@ -8,7 +8,7 @@ import sharp from "sharp";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const OUT = path.join(ROOT, "dist");
-const BASE = (process.env.SITE_URL || "https://arpitmalik.github.io/doodlebox/").replace(/\/?$/, "/");
+const BASE = (process.env.SITE_URL || "https://doodlebox.co.in/").replace(/\/?$/, "/");
 
 const data = JSON.parse(await readFile(path.join(ROOT, "content/site.json"), "utf8"));
 let html = await readFile(path.join(ROOT, "src/template.html"), "utf8");

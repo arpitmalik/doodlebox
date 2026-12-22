@@ -9,9 +9,9 @@ backend:
 
 media_folder: photos/w
 public_folder: /photos/w
-site_url: https://arpitmalik.github.io/doodlebox/
-display_url: https://arpitmalik.github.io/doodlebox/
-logo_url: /doodlebox/logo.png
+site_url: https://doodlebox.co.in/
+display_url: https://doodlebox.co.in/
+logo_url: /logo.png
 
 collections:
   - name: website
