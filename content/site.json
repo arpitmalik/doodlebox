@@ -1,36 +1,4 @@
 {
-  "announcement": {
-    "emoji": "🪁",
-    "highlight": "Lohri hampers are here.",
-    "text": "Book early for return favours · Pan-India shipping"
-  },
-  "contact": {
-    "whatsapp": "917056646639",
-    "call": "919818330801",
-    "instagram": "doodlebox.co.in"
-  },
-  "hero": [
-    {
-      "photo": "/photos/w/hero-1.jpg",
-      "photo_alt": "Lohri tokri truck hamper",
-      "label": "Lohri Tokri Truck"
-    },
-    {
-      "photo": "/photos/w/hero-2.jpg",
-      "photo_alt": "Teddy and rose candle bouquet",
-      "label": "Candle & Teddy Bouquet"
-    },
-    {
-      "photo": "/photos/w/hero-3.jpg",
-      "photo_alt": "Patang kite hamper",
-      "label": "Patang Hamper"
-    },
-    {
-      "photo": "/photos/w/hero-4.jpg",
-      "photo_alt": "Lohri truck tray hamper",
-      "label": "Lohri Truck Tray"
-    }
-  ],
   "products": [
     {
       "title": "Tokri Truck Hamper",
@@ -40,16 +8,6 @@
       "photo_alt": "Tokri Truck Hamper",
       "badge": "BESTSELLER",
       "whatsapp_message": "Hi Doodlebox! 👋 I'm interested in the Tokri Truck Hamper (Lohri). Please share price and details.",
-      "show": true
-    },
-    {
-      "title": "Lohri Truck Tray",
-      "category": "lohri",
-      "description": "A big hand-decorated truck tray in red and gold, with Happy Lohri artwork, filled with straw and your Lohri treats.",
-      "photo": "/photos/w/lohri-truck-tray.jpg",
-      "photo_alt": "Big Lohri truck tray hamper",
-      "badge": "",
-      "whatsapp_message": "Hi Doodlebox! 👋 I'm interested in the Lohri Truck Tray. Please share price and details.",
       "show": true
     },
     {
@@ -63,13 +21,13 @@
       "show": true
     },
     {
-      "title": "Dhol Hamper",
+      "title": "Lohri Truck Tray",
       "category": "lohri",
-      "description": "Mini dhols wrapped in sequins and tassels. A Punjabi touch for any celebration.",
-      "photo": "/photos/w/dhol.jpg",
-      "photo_alt": "Dhol Hamper",
-      "badge": "NEW",
-      "whatsapp_message": "Hi Doodlebox! 👋 I'm interested in the Dhol Hamper. Please share price and details.",
+      "description": "A big hand-decorated truck tray in red and gold, with Happy Lohri artwork, filled with straw and your Lohri treats.",
+      "photo": "/photos/w/lohri-truck-tray.jpg",
+      "photo_alt": "Big Lohri truck tray hamper",
+      "badge": "",
+      "whatsapp_message": "Hi Doodlebox! 👋 I'm interested in the Lohri Truck Tray. Please share price and details.",
       "show": true
     },
     {
@@ -80,6 +38,16 @@
       "photo_alt": "Christmas Basket Hamper",
       "badge": "",
       "whatsapp_message": "Hi Doodlebox! 👋 I'm interested in the Christmas Basket Hamper. Please share details.",
+      "show": true
+    },
+    {
+      "title": "Dhol Hamper",
+      "category": "lohri",
+      "description": "Mini dhols wrapped in sequins and tassels. A Punjabi touch for any celebration.",
+      "photo": "/photos/w/dhol.jpg",
+      "photo_alt": "Dhol Hamper",
+      "badge": "NEW",
+      "whatsapp_message": "Hi Doodlebox! 👋 I'm interested in the Dhol Hamper. Please share price and details.",
       "show": true
     },
     {
@@ -223,6 +191,33 @@
       "show": true
     }
   ],
+  "hero": [
+    {
+      "label": "Lohri Tokri Truck",
+      "photo": "/photos/w/hero-1.jpg",
+      "photo_alt": "Lohri tokri truck hamper"
+    },
+    {
+      "label": "Candle & Teddy Bouquet",
+      "photo": "/photos/w/hero-2.jpg",
+      "photo_alt": "Teddy and rose candle bouquet"
+    },
+    {
+      "label": "Patang Hamper",
+      "photo": "/photos/w/hero-3.jpg",
+      "photo_alt": "Patang kite hamper"
+    },
+    {
+      "label": "Lohri Truck Tray",
+      "photo": "/photos/w/hero-4.jpg",
+      "photo_alt": "Lohri truck tray hamper"
+    }
+  ],
+  "announcement": {
+    "emoji": "🪁",
+    "highlight": "Lohri hampers are here.",
+    "text": "Book early for return favours · Pan-India shipping"
+  },
   "instagram": [
     {
       "photo": "/photos/w/insta-1.jpg"
@@ -256,5 +251,10 @@
       "quote": "We needed 40 Kanjak hampers at short notice and Doodlebox made each one with so much care. The little girls loved the hair clips and stationery.",
       "name": "Komal Dhingra"
     }
-  ]
+  ],
+  "contact": {
+    "whatsapp": "917056646639",
+    "call": "919818330801",
+    "instagram": "doodlebox.co.in"
+  }
 }
