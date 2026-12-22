@@ -30,3 +30,4 @@ photos/*
 !photos/tokri-truck.jpg
 .DS_Store
 .claude/
+.impeccable/
