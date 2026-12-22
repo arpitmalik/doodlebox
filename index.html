@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doodlebox — Handmade Gift Hampers, Candle Bouquets & Little Joys</title>
+<meta name="description" content="Doodlebox makes handmade gift hampers, candle bouquets, return favours and festive gifts, curated with love and shipped across India. Order on WhatsApp.">
+<link rel="canonical" href="https://doodlebox.co.in/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23F6D2D6'/%3E%3Ctext x='32' y='41' font-family='Georgia,serif' font-size='26' font-weight='700' text-anchor='middle' fill='%238E1042'%3EDB%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#8E1042">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://doodlebox.co.in/">
+<meta property="og:title" content="Doodlebox: handmade gift hampers & candle bouquets">
+<meta property="og:description" content="Festive hampers, candle bouquets, return favours and little joys, curated with love and shipped across India. Order on WhatsApp.">
+<meta property="og:image" content="https://doodlebox.co.in/photos/tokri-truck.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:wght@400;500;600;700&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FFF5F6;
+    --blush:#FBE4E6;
+    --blush-2:#F6D2D6;
+    --rose:#C2185B;
+    --rose-dark:#8E1042;
+    --gold:#B08A3E;
+    --gold-soft:#E7D3A8;
+    --ink:#3A2230;
+    --ink-soft:#6E5563;
+    --line:#EBD5D8;
+    --wa:#0E7A3E;
+    --gold-text:#85601F;
+    --radius:20px;
+    --shadow:0 10px 30px -12px rgba(58,34,48,.22);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"DM Sans",system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+  h1,h2,h3{font-family:"Cormorant Garamond",serif;font-weight:600;line-height:1.1;color:var(--rose-dark)}
+  .script{font-family:"Pinyon Script",cursive;font-weight:400;color:var(--gold-text)}
+  .eyebrow{font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-text);font-weight:600}
+
+  /* buttons */
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:999px;font-weight:600;font-size:.98rem;transition:transform .15s,box-shadow .15s,background .15s;cursor:pointer;border:0;font-family:inherit}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-wa{background:var(--wa);color:#fff;box-shadow:0 6px 16px -8px rgba(58,34,48,.35)}
+  .btn-wa:hover{background:#0B6633}
+  .btn-ghost{background:transparent;color:var(--rose-dark);border:1.5px solid var(--rose-dark)}
+  .btn-ghost:hover{background:var(--rose-dark);color:#fff}
+  .btn svg{width:20px;height:20px;flex:none}
+
+  /* announcement */
+  .announce{background:var(--rose-dark);color:#FBE4E6;font-size:.86rem;text-align:center;padding:9px 16px}
+  .announce b{color:#fff}
+
+  /* header */
+  header{position:sticky;top:0;z-index:40;background:rgba(255,248,244,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:74px;gap:20px}
+  .logo{display:flex;align-items:center;gap:12px}
+  .mono{width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FDEEEF,#F3C9CE);display:grid;place-items:center;font-family:"Cormorant Garamond",serif;font-weight:700;color:var(--rose-dark);font-size:1.25rem;box-shadow:inset 0 0 0 2px #fff,0 0 0 1px var(--gold-soft)}
+  .logo-text{font-family:"Cormorant Garamond",serif;font-size:1.55rem;font-weight:700;letter-spacing:.14em;color:var(--rose-dark)}
+  .nav-links{display:flex;gap:24px;white-space:nowrap;font-size:.95rem;font-weight:500;color:var(--ink-soft)}
+  .nav-links a:hover{color:var(--rose)}
+  .nav-cta{display:flex;align-items:center;gap:12px}
+  .icon-btn{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);color:var(--rose-dark);transition:background .15s}
+  .icon-btn:hover{background:var(--blush)}
+  .icon-btn svg{width:20px;height:20px}
+  .nav .btn{padding:10px 18px;font-size:.9rem;white-space:nowrap}
+  .menu-toggle{display:none}
+
+  /* hero */
+  .hero{padding:70px 0 80px;background:linear-gradient(180deg,var(--blush) 0%,var(--cream) 100%)}
+  .hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:60px;align-items:center}
+  .hero h1{font-size:clamp(2.8rem,6vw,4.6rem);margin:14px 0 6px}
+  .hero h1 .script{display:block;font-size:.8em;margin-top:6px}
+  .hero p.lead{font-size:1.12rem;color:var(--ink-soft);max-width:30em;margin:18px 0 30px}
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:14px}
+  .trust{display:flex;flex-wrap:wrap;gap:22px;margin-top:34px;font-size:.9rem;color:var(--ink-soft)}
+  .trust span{display:flex;align-items:center;gap:8px}
+  .trust svg{width:18px;height:18px;color:var(--gold-text)}
+  .hindi{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.2rem;color:var(--rose)}
+
+  .collage{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:200px 170px 150px;gap:16px}
+  .collage .ph:nth-child(1){grid-row:span 2}
+  .collage .ph:nth-child(4){grid-column:span 2}
+
+  /* photo placeholder */
+  .ph{position:relative;border-radius:var(--radius);overflow:hidden;display:flex;align-items:flex-end;padding:16px;color:#fff;box-shadow:var(--shadow);isolation:isolate}
+  .ph::before{content:"";position:absolute;inset:0;z-index:-2;background:var(--bg,linear-gradient(135deg,#F3C9CE,#C2185B))}
+  .ph strong::before{content:"";position:absolute;inset:auto 0 0 0;height:60%;background:linear-gradient(transparent,rgba(58,34,48,.65));z-index:-1}
+  .ph::after{content:"photo";position:absolute;top:12px;right:12px;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);background:rgba(255,255,255,.85);padding:3px 8px;border-radius:999px}
+  .ph .ph-icon{position:absolute;inset:0;display:grid;place-items:center;z-index:-1;opacity:.35}
+  .ph .ph-icon svg{width:38%;max-width:120px;height:auto;color:#fff}
+  .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+  .ph.has-photo::after,.ph.has-photo .ph-icon,.ph.has-photo strong::before{display:none}
+  .ph.has-photo::before{background:var(--photo,linear-gradient(180deg,#F6E2E4 30%,#FDF5F2 85%)) center/cover;filter:blur(22px) saturate(1.1) brightness(1.04);transform:scale(1.2)}
+  .ph.has-photo img{object-fit:contain}
+  .insta-grid .ph.has-photo img{object-fit:cover}
+  .collage .ph.has-photo strong{white-space:nowrap;font-size:.95rem}
+  .ph.has-photo strong{color:var(--rose-dark);background:rgba(255,255,255,.88);padding:3px 12px;border-radius:999px;font-size:1.05rem;text-shadow:none}
+  .ph strong{font-family:"Cormorant Garamond",serif;font-size:1.35rem;font-weight:600;text-shadow:0 1px 8px rgba(0,0,0,.2)}
+
+  .bg-lohri{--bg:linear-gradient(140deg,#F9A826 0%,#E0147A 70%,#8E1042 100%)}
+  .bg-kite{--bg:linear-gradient(140deg,#FFCF6B,#F06292 60%,#7B1FA2)}
+  .bg-dhol{--bg:linear-gradient(140deg,#43A047,#E0147A 70%,#F9A826)}
+  .bg-candle{--bg:linear-gradient(140deg,#FDE2E4,#F3A6B5 55%,#C2185B)}
+  .bg-candle2{--bg:linear-gradient(140deg,#F6C1C1,#D84343 60%,#8E1042)}
+  .bg-xmas{--bg:linear-gradient(140deg,#C8A26B,#B71C1C 65%,#4E342E)}
+  .bg-diwali{--bg:linear-gradient(140deg,#FFD54F,#E65100 55%,#8E1042)}
+  .bg-potli{--bg:linear-gradient(140deg,#FF8A80,#C62828 60%,#6D0F1F)}
+  .bg-jar{--bg:linear-gradient(140deg,#FBE4E6,#E8B4BC 50%,#B08A3E)}
+  .bg-hair{--bg:linear-gradient(140deg,#FCE4EC,#F48FB1 55%,#AD1457)}
+  .bg-stat{--bg:linear-gradient(140deg,#E3F2FD,#B39DDB 55%,#7E57C2)}
+  .bg-kanjak{--bg:linear-gradient(140deg,#FFF3E0,#FF80AB 60%,#C2185B)}
+
+  /* section base */
+  section{padding:80px 0}
+  section:not(.builder):not(.hero) + section:not(.builder){padding-top:0}
+  #shop{padding-top:48px}
+  .sec-head{text-align:center;max-width:640px;margin:0 auto 48px}
+  .sec-head h2{font-size:clamp(2.1rem,4vw,3rem);margin:10px 0 12px}
+  .sec-head p{color:var(--ink-soft)}
+
+  /* occasions */
+  .occasions{padding:30px 0 10px}
+  .occ-row{display:flex;gap:14px;overflow-x:auto;padding:6px 2px 14px;scrollbar-width:none}
+  .occ-row::-webkit-scrollbar{display:none}
+  .occ{flex:none;display:flex;align-items:center;gap:10px;padding:12px 20px;border-radius:999px;background:#fff;border:1px solid var(--line);font-weight:500;font-size:.95rem;white-space:nowrap;transition:border-color .15s,background .15s}
+  .occ:hover{border-color:var(--rose);background:var(--blush)}
+  .occ i{font-style:normal;font-size:1.15rem}
+
+  /* product grid */
+  .tabs{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-bottom:38px}
+  .tab{padding:10px 20px;border-radius:999px;border:1px solid var(--line);background:#fff;font:inherit;font-weight:500;color:var(--ink-soft);cursor:pointer}
+  .tab[aria-selected="true"]{background:var(--rose-dark);color:#fff;border-color:var(--rose-dark)}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:40px 24px}
+  .card{position:relative;background:#fff;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .28s cubic-bezier(.2,.7,.3,1),box-shadow .28s;will-change:transform}
+  @media (hover:hover){
+    .card:hover,.card:focus-within{transform:scale(1.05);z-index:5;box-shadow:0 24px 50px -18px rgba(58,34,48,.35)}
+  }
+  .card .ph{aspect-ratio:1/1;height:auto;border-radius:0;box-shadow:none}
+  .card-body{padding:18px 18px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .card .tag{position:absolute;top:12px;left:12px;background:#fff;color:var(--rose-dark);font-size:.72rem;font-weight:700;padding:4px 10px;border-radius:999px;letter-spacing:.04em}
+  .card h3{font-size:1.5rem;line-height:1.15}
+  .card p{font-size:.92rem;line-height:1.55;color:var(--ink-soft);flex:1}
+  .card .price{font-size:.88rem;font-weight:600;color:var(--gold-text);margin-top:4px}
+  .card .btn{margin-top:12px;justify-content:center;padding:11px 16px;font-size:.9rem}
+  .card[hidden]{display:none}
+
+  /* banner */
+  .banner{background:linear-gradient(120deg,var(--rose-dark),var(--rose));color:#fff;border-radius:28px;padding:56px;display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center;position:relative;overflow:hidden}
+  .banner h2{color:#fff;font-size:clamp(2.1rem,4vw,3rem)}
+  .banner p{color:#FBE4E6;margin:14px 0 26px;max-width:32em}
+  .banner .script{color:var(--gold-soft);font-size:1.6rem}
+  .banner ul{list-style:none;display:grid;gap:12px}
+  .banner li{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.1);padding:14px 18px;border-radius:14px;font-weight:500}
+  .banner li b{font-family:"Cormorant Garamond",serif;font-size:1.6rem;color:var(--gold-soft);min-width:42px}
+  .banner .btn-wa{background:#fff;color:var(--rose-dark);box-shadow:none}
+  .banner .btn-wa svg{color:var(--wa)}
+
+  /* builder */
+  .builder{background:var(--blush)}
+  .builder-box{background:#fff;border-radius:28px;padding:44px;display:grid;grid-template-columns:1.2fr 1fr;gap:44px;box-shadow:var(--shadow)}
+  .field{margin-bottom:24px}
+  .field>label,.field>span{display:block;font-weight:600;margin-bottom:10px}
+  .chips{display:flex;flex-wrap:wrap;gap:10px}
+  .chip input{position:absolute;opacity:0;pointer-events:none}
+  .chip span{display:inline-block;padding:9px 16px;border-radius:999px;border:1px solid var(--line);font-size:.9rem;cursor:pointer;transition:all .15s;user-select:none}
+  .chip input:checked+span{background:var(--rose-dark);border-color:var(--rose-dark);color:#fff}
+  .chip input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  input[type=text],input[type=date],input[type=number],textarea{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font:inherit;background:var(--cream);color:var(--ink)}
+  textarea{min-height:80px;resize:vertical}
+  input:focus,textarea:focus{outline:2px solid var(--gold-soft);border-color:var(--gold)}
+  .preview{background:var(--cream);border-radius:20px;padding:28px;border:1px dashed var(--gold-soft);display:flex;flex-direction:column}
+  .preview h3{font-size:1.5rem;margin-bottom:6px}
+  .preview .msg{white-space:pre-wrap;font-size:.92rem;color:var(--ink-soft);background:#fff;border-radius:14px;padding:16px;margin:14px 0 20px;flex:1;border:1px solid var(--line);font-family:inherit}
+  .preview .btn{justify-content:center}
+  .small{font-size:.82rem;color:var(--ink-soft);margin-top:10px;text-align:center}
+
+  /* steps */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+  .step{background:#fff;border-radius:var(--radius);padding:34px 28px;border:1px solid var(--line);position:relative}
+  .step .num{font-family:"Cormorant Garamond",serif;font-size:3.2rem;color:var(--rose);opacity:.35;font-weight:700;line-height:1;position:absolute;top:18px;right:24px}
+  .step h3{font-size:1.5rem;margin-bottom:10px;display:flex;align-items:center;gap:10px}
+  .step h3 svg{width:24px;height:24px;color:var(--rose);flex:none}
+  .step p{color:var(--ink-soft);font-size:.95rem;line-height:1.6}
+
+  /* insta */
+  .insta-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+  .insta-grid .ph{aspect-ratio:1;padding:10px}
+  .insta-grid .ph strong{font-size:1rem}
+  .insta-cta{text-align:center;margin-top:34px}
+
+  /* reviews */
+  .reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .review{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+  .review{position:relative}
+  .review .stars{color:var(--gold-text);letter-spacing:3px;margin-bottom:10px}
+  .review p{line-height:1.5;font-family:"Cormorant Garamond",serif;font-size:1.25rem;font-style:italic;color:var(--ink)}
+  .review .who{margin-top:14px;font-size:.88rem;color:var(--ink-soft)}
+
+  /* faq */
+  .faq{max-width:780px;margin:0 auto}
+  details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin-bottom:12px}
+  summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-size:1.5rem;color:var(--rose);font-weight:400;transition:transform .2s}
+  details[open] summary::after{transform:rotate(45deg)}
+  details p{margin-top:12px;color:var(--ink-soft)}
+
+  /* footer */
+  footer{background:var(--ink);color:#E9D9DF;padding:70px 0 30px}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:40px}
+  footer h4{font-family:"Cormorant Garamond",serif;font-size:1.3rem;color:#fff;margin-bottom:14px;font-weight:600}
+  footer ul{list-style:none;display:grid;gap:8px;font-size:.93rem}
+  footer a:hover{color:#fff}
+  footer .logo-text{color:#fff}
+  footer .about{font-size:.93rem;margin-top:16px;max-width:22em;color:#CDB7C0}
+  .foot-bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:50px;padding-top:24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:.84rem;color:#B9A3AD}
+
+  /* floating whatsapp */
+  .wa-float{position:fixed;right:22px;bottom:22px;z-index:60;display:flex;align-items:center;gap:10px;background:var(--wa);color:#fff;padding:14px 20px 14px 16px;border-radius:999px;font-weight:600;box-shadow:0 10px 24px -8px rgba(58,34,48,.4);transition:transform .15s}
+  .wa-float:hover{transform:scale(1.04)}
+  .wa-float svg{width:26px;height:26px}
+
+  /* responsive */
+  @media (max-width:1000px){
+    .grid{grid-template-columns:repeat(2,1fr)}
+    .insta-grid{grid-template-columns:repeat(3,1fr)}
+    .foot-grid{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:1100px){
+    .nav-links{display:none}
+    .nav-links.open{display:flex;position:absolute;top:74px;left:0;right:0;flex-direction:column;background:var(--cream);padding:20px 22px;border-bottom:1px solid var(--line);gap:16px}
+    .menu-toggle{display:grid}
+  }
+  @media (max-width:860px){
+    .nav-links.open{display:flex;position:absolute;top:74px;left:0;right:0;flex-direction:column;background:var(--cream);padding:20px 22px;border-bottom:1px solid var(--line);gap:16px}
+    .menu-toggle{display:grid}
+    .hero{padding:44px 0 60px}
+    .hero-grid,.banner,.builder-box{grid-template-columns:1fr}
+    .collage{grid-template-rows:170px 140px 120px}
+    .steps,.reviews{grid-template-columns:1fr}
+    .banner,.builder-box{padding:30px 22px}
+    section{padding:64px 0}
+    .nav .btn span{display:none}
+    .nav .btn{padding:10px}
+  }
+  @media (max-width:520px){
+    .nav{gap:10px}
+    .nav-cta{gap:8px}
+    .nav-cta .icon-btn[aria-label*="Instagram"]{display:none}
+    .logo{gap:8px}
+    .logo-text{font-size:1.2rem;letter-spacing:.1em}
+    .mono{width:38px;height:38px;font-size:1.05rem}
+    .grid{grid-template-columns:repeat(2,1fr);gap:12px}
+    .card-body{padding:12px 10px 12px;gap:4px}
+    .card h3{font-size:1.12rem}
+    .card p{font-size:.8rem;line-height:1.45}
+    .card .price{font-size:.76rem}
+    .card .tag{font-size:.7rem;padding:3px 8px;top:8px;left:8px}
+    .card .btn{padding:9px 6px;font-size:.74rem;gap:5px;margin-top:8px;white-space:nowrap}
+    .card .btn svg{width:15px;height:15px}
+    .row2{grid-template-columns:1fr}
+    .foot-grid{grid-template-columns:1fr}
+    .wa-float span{display:none}
+    .wa-float{padding:15px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<!-- SVG sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Zm5.8 14.03c-.24.68-1.43 1.32-1.97 1.37-.5.05-.98.23-3.31-.69-2.8-1.1-4.57-3.96-4.71-4.15-.14-.18-1.13-1.5-1.13-2.86 0-1.36.71-2.03.97-2.31.25-.27.55-.34.73-.34l.53.01c.17.01.4-.06.62.48.24.57.8 1.96.87 2.1.07.14.12.31.02.49-.09.18-.14.3-.27.46-.14.16-.29.36-.41.48-.14.14-.28.29-.12.56.16.27.71 1.17 1.53 1.9 1.05.94 1.94 1.23 2.21 1.37.27.14.43.12.59-.07.16-.18.68-.8.86-1.07.18-.27.36-.23.61-.14.25.09 1.59.75 1.86.89.27.14.45.2.52.32.07.11.07.66-.17 1.34Z"/></symbol>
+    <symbol id="i-ig" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M7 2.8h10A4.2 4.2 0 0 1 21.2 7v10a4.2 4.2 0 0 1-4.2 4.2H7A4.2 4.2 0 0 1 2.8 17V7A4.2 4.2 0 0 1 7 2.8Z"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor"/></symbol>
+    <symbol id="i-gift" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12M12 8S10.5 3.5 8 4s-1.5 4 4 4Zm0 0s1.5-4.5 4-4 1.5 4-4 4Z"/></g></symbol>
+    <symbol id="i-candle" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5c1.5 2 1.5 3.5 0 4.5-1.5-1-1.5-2.5 0-4.5Z"/><rect x="8" y="9" width="8" height="12" rx="1.5"/><path d="M12 7v2"/></g></symbol>
+    <symbol id="i-kite" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 2 20 11 12 18 4 11Z"/><path d="M12 2v16M4 11h16M12 18c0 2-2 2-2 4M10 22c1 0 2-1 2-1"/></g></symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M2 6h12v10H2zM14 9h4l3 3v4h-7z"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></g></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M4 5h16v11H9l-5 4z"/></symbol>
+    <symbol id="i-brush" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4l6 6-8 8-6-6z"/><path d="M6 12l-3 6 3 3 6-3"/></g></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12l4 4 10-10"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  </defs>
+</svg>
+
+<div class="announce">🪁 <b>Lohri hampers are here.</b> Book early for return favours · Pan-India shipping</div>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="logo" aria-label="Doodlebox home">
+      <span class="mono">DB</span>
+      <span class="logo-text">DOODLEBOX</span>
+    </a>
+    <nav class="nav-links" id="navlinks">
+      <a href="#shop">Hampers</a>
+      <a href="#festive">Festive</a>
+      <a href="#build">Build a Hamper</a>
+      <a href="#bulk">Bulk &amp; Return Gifts</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="icon-btn" href="https://www.instagram.com/doodlebox.co.in/" target="_blank" rel="noopener" aria-label="Doodlebox on Instagram"><svg><use href="#i-ig"/></svg></a>
+      <a class="btn btn-wa" data-wa="Hi Doodlebox! 👋 I'd like to know more about your gift hampers." href="#"><svg><use href="#i-wa"/></svg><span>Order on WhatsApp</span></a>
+      <button class="icon-btn menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="navlinks"><svg><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>Little boxes,<span class="script">big happiness</span></h1>
+        <p class="lead">Festive hampers, candle bouquets, return favours and little joys. Each one is curated by hand and packed with love, for birthdays, weddings, Lohri, Diwali and every day in between.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-wa" data-wa="Hi Doodlebox! 👋 I'd like to order a gift hamper. Can you help me choose?" href="#"><svg><use href="#i-wa"/></svg>Order on WhatsApp</a>
+          <a class="btn btn-ghost" href="#shop">Browse hampers</a>
+        </div>
+        <div class="trust">
+          <span><svg><use href="#i-heart"/></svg>Handmade with love</span>
+          <span><svg><use href="#i-brush"/></svg>Fully customisable</span>
+          <span><svg><use href="#i-truck"/></svg>Ships across India</span>
+        </div>
+        <p class="hindi" style="margin-top:22px">“Khushiyan pack karte hain.”</p>
+      </div>
+      <div class="collage">
+        <div data-photo="hero-1" data-alt="Lohri tokri truck hamper" class="ph bg-lohri"><span class="ph-icon"><svg><use href="#i-truck"/></svg></span><strong>Lohri Tokri Truck</strong></div>
+        <div data-photo="hero-2" data-alt="Teddy and rose candle bouquet" class="ph bg-candle"><span class="ph-icon"><svg><use href="#i-candle"/></svg></span><strong>Candle &amp; Teddy Bouquet</strong></div>
+        <div data-photo="hero-3" data-alt="Patang kite hamper" class="ph bg-kite"><span class="ph-icon"><svg><use href="#i-kite"/></svg></span><strong>Patang Hamper</strong></div>
+        <div data-photo="hero-4" data-alt="Lohri truck tray hamper" class="ph bg-potli"><span class="ph-icon"><svg><use href="#i-gift"/></svg></span><strong>Lohri Truck Tray</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OCCASIONS -->
+  <div class="occasions">
+    <div class="wrap">
+      <div class="occ-row" role="list">
+        <a class="occ" role="listitem" href="#festive" data-filter="lohri"><i>🪁</i>Lohri</a>
+        <a class="occ" role="listitem" href="#shop" data-filter="festive"><i>🎄</i>Christmas</a>
+        <a class="occ" role="listitem" href="#shop" data-filter="festive"><i>🪔</i>Diwali</a>
+        <a class="occ" role="listitem" href="#shop" data-filter="candle"><i>🎂</i>Birthdays</a>
+        <a class="occ" role="listitem" href="#shop" data-filter="candle"><i>💍</i>Weddings</a>
+        <a class="occ" role="listitem" href="#shop" data-filter="candle"><i>🍼</i>Baby Showers</a>
+        <a class="occ" role="listitem" href="#bulk"><i>🌸</i>Kanjak Gifts</a>
+        <a class="occ" role="listitem" href="#bulk"><i>🎁</i>Return Favours</a>
+        <a class="occ" role="listitem" href="#bulk"><i>💼</i>Corporate</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- SHOP -->
+  <section id="shop">
+    <div class="wrap">
+      <div class="sec-head" id="festive">
+        <h2>Hampers for every <span class="script" style="font-size:1.1em">celebration</span></h2>
+        <p>Every hamper can be changed to suit you: swap items, add a name, pick colours. Tap any hamper to ask about it on WhatsApp.</p>
+      </div>
+
+      <div class="tabs" role="tablist">
+        <button class="tab" role="tab" aria-selected="true" data-tab="all">All</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="lohri">Lohri</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="festive">Festive</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="candle">Candle Bouquets</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="little">Little Joys</button>
+      </div>
+
+      <div class="grid" id="grid">
+        <article class="card" data-cat="lohri">
+          <div data-photo="tokri-truck" data-alt="Tokri Truck Hamper" class="ph bg-lohri"><span class="tag">BESTSELLER</span><span class="ph-icon"><svg><use href="#i-truck"/></svg></span></div>
+          <div class="card-body">
+            <h3>Tokri Truck Hamper</h3>
+            <p>A hand-decorated Punjabi truck, loaded with gachak, rewri, popcorn and moongfali.</p>
+            <div class="price">Price on WhatsApp</div>
+            <a class="btn btn-wa" data-wa="Hi Doodlebox! 👋 I'm interested in the Tokri Truck Hamper (Lohri). Please share price and details." href="#"><svg><use href="#i-wa"/></svg>Ask on WhatsApp</a>
+          </div>
+        </article>
+        <article class="card" data-cat="lohri">
+          <div data-photo="patang" data-alt="Patang Hamper" class="ph bg-kite"><span class="ph-icon"><svg><use href="#i-kite"/></svg></span></div>
+          <div class="card-body">
+            <h3>Patang Hamper</h3>
+            <p>A kite-shaped tray with four Lohri treats, finished with pom-poms and gota.</p>
+            <div class="price">Price on WhatsApp</div>
+            <a class="btn btn-wa" data-wa="Hi Doodlebox! 👋 I'm interested in the Patang (Kite) Hamper. Please share price and details." href="#"><svg><use href="#i-wa"/></svg>Ask on WhatsApp</a>
+          </div>
+        </article>
+        <article class="card" data-cat="lohri">
+          <div data-photo="dhol" data-alt="Dhol Hamper" class="ph bg-dhol"><span class="tag">NEW</span><span class="ph-icon"><svg><use href="#i-gift"/></svg></span></div>
+          <div class="card-body">
+            <h3>Dhol Hamper</h3>
+            <p>Mini dhols wrapped in sequins and tassels. A Punjabi touch for any celebration.</p>
+            <div class="price">Price on WhatsApp</div>
+            <a class="btn btn-wa" data-wa="Hi Doodlebox! 👋 I'm interested in the Dhol Hamper. Please share price and details." href="#"><svg><use href="#i-wa"/></svg>Ask on WhatsApp</a>
+          </div>
+        </article>
+        <article class="card" data-cat="festive">
+          <div data-photo="christmas-hut" data-alt="Christmas Basket Hamper" class="ph bg-xmas"><span class="ph-icon"><svg><use href="#i-gift"/></svg></span></div>
+          <div class="card-body">
+            <h3>Christmas Basket Hamper</h3>
+            <p>A woven basket of mini tree candles, a little Santa and festive treats, tied with a red bow.</p>
+            <div class="price">Price on WhatsApp</div>
+            <a class="btn btn-wa" data-wa="Hi Doodlebox! 👋 I'm interested in the Christmas Basket Hamper. Please share details." href="#"><svg><use href="#i-wa"/></svg>Ask on WhatsApp</a>
+          </div>
+        </article>
+        <article class="card" data-cat="festive">
+          <div data-photo="diwali-box" data-alt="Diwali Treat Box" class="ph bg-diwali"><span class="ph-icon"><svg><use href="#i-gift"/></svg></span></div>
+          <div class="card-body">
+            <h3>Diwali Treat Box</h3>
+            <p>Snacks, a cola, cookies, a diya and a Happy Diwali card in a festive red carry box.</p>
+            <div class="price">Price on WhatsApp</div>
+            <a class="btn btn-wa" data-wa="Hi Doodlebox! 👋 I'm interested in the Diwali Treat Box. Please share details." href="#"><svg><use href="#i-wa"/></svg>Ask on WhatsApp</a>
+          </div>
+        </article>
+        <article class="card" data-cat="festive">
+          <div data-photo="christmas-box" data-alt="Christmas Gift Box" class="ph bg-xmas"><span class="ph-icon"><svg><use href="#i-gift"/></svg></span></div>
+          <div class="card-body">
+            <h3>Christmas Gift Box</h3>
+            <p>A glowing red box with a Christmas mug, candle, Santa and cute keepsakes.</p>
+            <div class="price">Price on WhatsApp</div>
+            <a class="btn btn-wa" data-wa="Hi Doodlebox! 👋 I'm interested in the Christmas Gift Box. Please share details." href="#"><svg><use href="#i-wa"/></svg>Ask on WhatsApp</a>
+          </div>
+        </article>
+        <article class="card" data-cat="festive">
+          <div data-photo="christmas-candle" data-alt="Merry Christmas Pillar Candle" class="ph bg-xmas"><span class="ph-icon"><svg><use href="#i-candle"/></svg></span></div>
+          <div class="card-body">
+            <h3>Merry Christmas Pillar Candle</h3>
+            <p>A hand-painted festive pillar candle, wrapped and ready to gift.</p>
+            <div class="price">Price on WhatsApp</div>
+            <a class="btn btn-wa" data-wa="Hi Doodlebox! 👋 I'm interested in the Merry Christmas Pillar Candle. Please share details." href="#"><svg><use href="#i-wa"/></svg>Ask on WhatsApp</a>
+          </div>
+        </article>
+        <article class="card" data-cat="festive">
+          <div data-photo="red-potli-urli" data-alt="Red Potli with Urli" class="ph bg-potli"><span class="ph-icon"><svg><use href="#i-candle"/></svg></span></div>
+          <div class="card-body">
+            <h3>Red Potli with Urli</h3>
+            <p>A flower-shaped candle in a red potli on a brass urli. A warm Diwali gift.</p>
+            <div class="price">Price on WhatsApp</div>
+            <a class="btn btn-wa" data-wa="Hi Doodlebox! 👋 I'm interested in the Red Potli with Urli. Please share details." href="#"><svg><use href="#i-wa"/></svg>Ask on WhatsApp</a>
+          </div>
+        </article>
+        <article class="card" data-cat="festive">
+          <div data-photo="brass-urli-candles" data-alt="Brass Urli Candles" class="ph bg-diwali"><span class="ph-icon"><svg><use href="#i-candle"/></svg></span></div>
+          <div class="card-body">
+            <h3>Brass Urli Candles</h3>
+            <p>A box of four flower-shaped candles in brass urlis.</p>
+            <div class="price">Price on WhatsApp</div>
+            <a class="btn btn-wa" data-wa="Hi Doodlebox! 👋 I'm interested in the Brass Urli Candles. Please share price and details." href="#"><svg><use href="#i-wa"/></svg>Ask on WhatsApp</a>
+          </div>
+        </article>
+        <article class="card" data-cat="candle">
+          <div data-photo="blush-candle-bouquet" data-alt="Teddy &amp; Rose Candle Bouquet" class="ph bg-candle"><span class="tag">LOVED</span><span class="ph-icon"><svg><use href="#i-candle"/></svg></span></div>
+          <div class="card-body">
+            <h3>Teddy &amp; Rose Candle Bouquet</h3>
+            <p>Hand-poured teddy and rose candles with baby's breath, wrapped like a real bouquet.</p>
+            <div class="price">Price on WhatsApp</div>
+            <a class="btn btn-wa" data-wa="Hi Doodlebox! 👋 I'm interested in the Teddy &amp; Rose Candle Bouquet. Please share details." href="#"><svg><use href="#i-wa"/></svg>Ask on WhatsApp</a>
+          </div>
+        </article>
+        <article class="card" data-cat="candle">
+          <div data-photo="red-rose-candle-basket" data-alt="Teddy Candle Basket" class="ph bg-candle2"><span class="ph-icon"><svg><use href="#i-candle"/></svg></span></div>
+          <div class="card-body">
+            <h3>Teddy Candle Basket</h3>
+            <p>Red and pink teddy candles with roses and daisies in a woven basket with a handle.</p>
+            <div class="price">Price on WhatsApp</div>
+            <a class="btn btn-wa" data-wa="Hi Doodlebox! 👋 I'm interested in the Teddy Candle Basket. Please share details." href="#"><svg><use href="#i-wa"/></svg>Ask on WhatsApp</a>
+          </div>
+        </article>
+        <article class="card" data-cat="candle">
+          <div data-photo="teddy-candle" data-alt="Teddy Candle" class="ph bg-candle"><span class="tag">NEW</span><span class="ph-icon"><svg><use href="#i-candle"/></svg></span></div>
+          <div class="card-body">
+            <h3>Teddy Candle</h3>
+            <p>A rose-textured teddy candle holding a heart. A little glow of love.</p>
+            <div class="price">Price on WhatsApp</div>
+            <a class="btn btn-wa" data-wa="Hi Doodlebox! 👋 I'm interested in the Teddy Candle. Please share details." href="#"><svg><use href="#i-wa"/></svg>Ask on WhatsApp</a>
+          </div>
+        </article>
+        <article class="card" data-cat="candle">
+          <div data-photo="rose-heart-candle" data-alt="Rose Heart Candle" class="ph bg-candle2"><span class="ph-icon"><svg><use href="#i-candle"/></svg></span></div>
+          <div class="card-body">
+            <h3>Rose Heart Candle</h3>
+            <p>A rose-scented heart candle, made of tiny wax roses, on a wooden slice.</p>
+            <div class="price">Price on WhatsApp</div>
+            <a class="btn btn-wa" data-wa="Hi Doodlebox! 👋 I'm interested in the Rose Heart Candle. Please share details." href="#"><svg><use href="#i-wa"/></svg>Ask on WhatsApp</a>
+          </div>
+        </article>
+        <article class="card" data-cat="little">
+          <div data-photo="snack-jar-basket" data-alt="Snack Tokri" class="ph bg-jar"><span class="ph-icon"><svg><use href="#i-gift"/></svg></span></div>
+          <div class="card-body">
+            <h3>Snack Tokri</h3>
+            <p>Pringles, Nutella, cookies, chips and more in a printed tokri (10″ × 13″ × 2″).</p>
+            <div class="price">Price on WhatsApp</div>
+            <a class="btn btn-wa" data-wa="Hi Doodlebox! 👋 I'm interested in the Snack Tokri. Please share details." href="#"><svg><use href="#i-wa"/></svg>Ask on WhatsApp</a>
+          </div>
+        </article>
+        <article class="card" data-cat="little">
+          <div data-photo="hair-accessories" data-alt="Floral scrunchie on a hand-illustrated Ye Reshmi Zulfe display card" class="ph bg-hair"><span class="ph-icon"><svg><use href="#i-heart"/></svg></span></div>
+          <div class="card-body">
+            <h3>Floral Scrunchie</h3>
+            <p>A floral scrunchie, presented on a hand-illustrated “Ye Reshmi Zulfe” display card, ready to gift.</p>
+            <div class="price">Price on WhatsApp</div>
+            <a class="btn btn-wa" data-wa="Hi Doodlebox! 👋 I'm interested in the Floral Scrunchie. Please share price and details." href="#"><svg><use href="#i-wa"/></svg>Ask on WhatsApp</a>
+          </div>
+        </article>
+        <article class="card" data-cat="little">
+          <div data-photo="christmas-bow-scrunchie" data-alt="Green satin bow scrunchie on a Christmas display card" class="ph bg-hair"><span class="tag">NEW</span><span class="ph-icon"><svg><use href="#i-heart"/></svg></span></div>
+          <div class="card-body">
+            <h3>Christmas Bow Scrunchie</h3>
+            <p>A green satin bow scrunchie on a festive hand-illustrated card, ready to gift.</p>
+            <div class="price">Price on WhatsApp</div>
+            <a class="btn btn-wa" data-wa="Hi Doodlebox! 👋 I'm interested in the Christmas Bow Scrunchie. Please share price and details." href="#"><svg><use href="#i-wa"/></svg>Ask on WhatsApp</a>
+          </div>
+        </article>
+        <article class="card" data-cat="little">
+          <div data-photo="stationery" data-alt="Kanjak Stationery Kit" class="ph bg-stat"><span class="ph-icon"><svg><use href="#i-brush"/></svg></span></div>
+          <div class="card-body">
+            <h3>Kanjak Stationery Kit</h3>
+            <p>A zip pouch with notebooks, pens, a sharpener and chocolates for little ones.</p>
+            <div class="price">Price on WhatsApp</div>
+            <a class="btn btn-wa" data-wa="Hi Doodlebox! 👋 I'm interested in the Kanjak Stationery Kit. Please share price and details." href="#"><svg><use href="#i-wa"/></svg>Ask on WhatsApp</a>
+          </div>
+        </article>
+        <article class="card" data-cat="little">
+          <div data-photo="kanjak-cups" data-alt="Kanjak Hamper" class="ph bg-kanjak"><span class="ph-icon"><svg><use href="#i-heart"/></svg></span></div>
+          <div class="card-body">
+            <h3>Kanjak Hamper</h3>
+            <p>A gift cup with a scrunchie, hair clips, stationery and chocolates for every kanya.</p>
+            <div class="price">Price on WhatsApp</div>
+            <a class="btn btn-wa" data-wa="Hi Doodlebox! 👋 I'm interested in the Kanjak Hamper. Please share price and details." href="#"><svg><use href="#i-wa"/></svg>Ask on WhatsApp</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- BUILD YOUR OWN -->
+  <section class="builder" id="build">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Build your own <span class="script" style="font-size:1.1em">hamper</span></h2>
+        <p>Pick what you'd like and we'll send it straight to our WhatsApp. We'll reply with ideas and a price.</p>
+      </div>
+      <form class="builder-box" id="builder" onsubmit="return false">
+        <div>
+          <div class="field">
+            <span>Occasion</span>
+            <div class="chips" data-name="occasion" data-single>
+              <label class="chip"><input type="radio" name="occ" value="Birthday" checked><span>Birthday</span></label>
+              <label class="chip"><input type="radio" name="occ" value="Lohri"><span>Lohri</span></label>
+              <label class="chip"><input type="radio" name="occ" value="Wedding"><span>Wedding</span></label>
+              <label class="chip"><input type="radio" name="occ" value="Baby shower"><span>Baby shower</span></label>
+              <label class="chip"><input type="radio" name="occ" value="Anniversary"><span>Anniversary</span></label>
+              <label class="chip"><input type="radio" name="occ" value="Corporate"><span>Corporate</span></label>
+              <label class="chip"><input type="radio" name="occ" value="Just because"><span>Just because</span></label>
+            </div>
+          </div>
+          <div class="field">
+            <span>Budget per hamper</span>
+            <div class="chips">
+              <label class="chip"><input type="radio" name="budget" value="Under ₹500"><span>Under ₹500</span></label>
+              <label class="chip"><input type="radio" name="budget" value="₹500–1,000" checked><span>₹500–1,000</span></label>
+              <label class="chip"><input type="radio" name="budget" value="₹1,000–2,500"><span>₹1,000–2,500</span></label>
+              <label class="chip"><input type="radio" name="budget" value="₹2,500+"><span>₹2,500+</span></label>
+            </div>
+          </div>
+          <div class="field">
+            <span>What goes inside?</span>
+            <div class="chips">
+              <label class="chip"><input type="checkbox" name="items" value="Candles"><span>🕯️ Candles</span></label>
+              <label class="chip"><input type="checkbox" name="items" value="Chocolates"><span>🍫 Chocolates</span></label>
+              <label class="chip"><input type="checkbox" name="items" value="Dry fruits"><span>🥜 Dry fruits</span></label>
+              <label class="chip"><input type="checkbox" name="items" value="Snacks"><span>🍿 Snacks</span></label>
+              <label class="chip"><input type="checkbox" name="items" value="Hair accessories"><span>🎀 Hair accessories</span></label>
+              <label class="chip"><input type="checkbox" name="items" value="Stationery"><span>✍️ Stationery</span></label>
+              <label class="chip"><input type="checkbox" name="items" value="Flowers"><span>💐 Flowers</span></label>
+              <label class="chip"><input type="checkbox" name="items" value="Personalised name tag"><span>🏷️ Name tag</span></label>
+            </div>
+          </div>
+          <div class="row2">
+            <div class="field"><label for="qty">How many hampers?</label><input type="number" id="qty" min="1" value="1"></div>
+            <div class="field"><label for="date">Needed by</label><input type="date" id="date"></div>
+          </div>
+          <div class="row2">
+            <div class="field"><label for="city">Delivery city</label><input type="text" id="city" placeholder="e.g. Delhi"></div>
+            <div class="field"><label for="name">Your name</label><input type="text" id="name" placeholder="Optional"></div>
+          </div>
+          <div class="field" style="margin-bottom:0"><label for="note">Anything else?</label><textarea id="note" placeholder="Colours, a theme, a name to print…"></textarea></div>
+        </div>
+        <div class="preview">
+          <h3>Your message</h3>
+          <p style="color:var(--ink-soft);font-size:.9rem">This is what we'll receive on WhatsApp.</p>
+          <div class="msg" id="msg" aria-live="polite"></div>
+          <a class="btn btn-wa" id="sendBuilder" href="#" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Send on WhatsApp</a>
+          <p class="small">Opens WhatsApp with this message ready to send.</p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>How ordering works</h2>
+      </div>
+      <div class="steps">
+        <div class="step"><span class="num" aria-hidden="true">01</span><h3><svg aria-hidden="true"><use href="#i-chat"/></svg>Say hello on WhatsApp</h3><p>Tell us the occasion, your budget, how many you need and by when.</p></div>
+        <div class="step"><span class="num" aria-hidden="true">02</span><h3><svg aria-hidden="true"><use href="#i-brush"/></svg>We design it for you</h3><p>We suggest what goes inside and share photos before we pack it.</p></div>
+        <div class="step"><span class="num" aria-hidden="true">03</span><h3><svg aria-hidden="true"><use href="#i-truck"/></svg>Packed &amp; shipped</h3><p>Once confirmed, we pack it with love and ship it anywhere in India.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BULK -->
+  <section id="bulk">
+    <div class="wrap">
+      <div class="banner">
+        <div>
+          <span class="script">for big celebrations</span>
+          <h2>Return favours, Kanjak gifts &amp; corporate hampers</h2>
+          <p>Ordering for a wedding, a birthday party, Lohri, Kanjak or your team? We make matching hampers in bulk, with your names, colours and theme.</p>
+          <a class="btn btn-wa" data-wa="Hi Doodlebox! 👋 I'd like a bulk order. Occasion: ___  Quantity: ___  Date needed: ___" href="#"><svg><use href="#i-wa"/></svg>Get a bulk quote</a>
+        </div>
+        <ul>
+          <li><b>✦</b>Custom tags, names &amp; colours</li>
+          <li><b>✦</b>Matching hampers for every guest</li>
+          <li><b>✦</b>Ships across India</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Wrapped in love</h2>
+        <p>What people say after the box is opened.</p>
+      </div>
+      <!-- TESTIMONIALS: wording was drafted, not quoted. Before going live, each person named must confirm the words (or send their own) and agree to their name being shown. -->
+      <div class="reviews">
+        <div class="review"><div class="stars">★★★★★</div><p>“Ordered 25 Lohri truck hampers as return favours for my son's first Lohri. Every single guest asked where they were from. Packed beautifully and delivered a day early.”</p><div class="who">— Shivali Malik</div></div>
+        <div class="review"><div class="stars">★★★★★</div><p>“The teddy candle bouquet looked even prettier in person than in the photos. My sister didn't want to light it! Ordering was just a quick WhatsApp chat.”</p><div class="who">— Vishal Sethi</div></div>
+        <div class="review"><div class="stars">★★★★★</div><p>“We needed 40 Kanjak hampers at short notice and Doodlebox made each one with so much care. The little girls loved the hair clips and stationery.”</p><div class="who">— Komal Dhingra</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSTAGRAM -->
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Fresh from our <span class="script" style="font-size:1.1em">Instagram</span></h2>
+      </div>
+      <div class="insta-grid">
+        <a data-photo="insta-1" data-alt="Doodlebox on Instagram" class="ph bg-lohri" href="https://www.instagram.com/doodlebox.co.in/" target="_blank" rel="noopener"><span class="ph-icon"><svg><use href="#i-truck"/></svg></span></a>
+        <a data-photo="insta-2" data-alt="Doodlebox on Instagram" class="ph bg-kite" href="https://www.instagram.com/doodlebox.co.in/" target="_blank" rel="noopener"><span class="ph-icon"><svg><use href="#i-kite"/></svg></span></a>
+        <a data-photo="insta-3" data-alt="Doodlebox on Instagram" class="ph bg-candle" href="https://www.instagram.com/doodlebox.co.in/" target="_blank" rel="noopener"><span class="ph-icon"><svg><use href="#i-candle"/></svg></span></a>
+        <a data-photo="insta-4" data-alt="Doodlebox on Instagram" class="ph bg-xmas" href="https://www.instagram.com/doodlebox.co.in/" target="_blank" rel="noopener"><span class="ph-icon"><svg><use href="#i-gift"/></svg></span></a>
+        <a data-photo="insta-5" data-alt="Doodlebox on Instagram" class="ph bg-diwali" href="https://www.instagram.com/doodlebox.co.in/" target="_blank" rel="noopener"><span class="ph-icon"><svg><use href="#i-candle"/></svg></span></a>
+        <a data-photo="insta-6" data-alt="Doodlebox on Instagram" class="ph bg-jar" href="https://www.instagram.com/doodlebox.co.in/" target="_blank" rel="noopener"><span class="ph-icon"><svg><use href="#i-gift"/></svg></span></a>
+      </div>
+      <div class="insta-cta">
+        <a class="btn btn-ghost" href="https://www.instagram.com/doodlebox.co.in/" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg>Follow @doodlebox.co.in</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Questions, answered</h2>
+      </div>
+      <div class="faq">
+        <details><summary>How do I place an order?</summary><p>Message us on WhatsApp at +91 70566 46639 or DM us on Instagram. Tell us the occasion, budget, quantity and date, and we'll take it from there.</p></details>
+        <details><summary>Can I customise a hamper?</summary><p>Yes, every hamper can be changed. Swap items, choose colours, add names or a personal note. Use “Build your own hamper” above to get started.</p></details>
+        <details><summary>Do you deliver outside my city?</summary><p>Yes, we ship across India. Delivery time depends on your city, so ask us on WhatsApp for your pin code.</p></details>
+        <details><summary>How early should I order?</summary><p>For single hampers, a few days ahead is usually enough. For bulk orders and festivals like Lohri and Diwali, please book early. <em>[Confirm exact lead times]</em></p></details>
+        <details><summary>How do I pay?</summary><p>We'll share payment details on WhatsApp once your order is confirmed. <em>[Confirm: UPI / bank transfer]</em></p></details>
+        <details><summary>Do you take bulk or corporate orders?</summary><p>Yes: return favours, Kanjak gifts, wedding favours and corporate hampers. Tap “Get a bulk quote” and we'll reply with options.</p></details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="logo"><span class="mono">DB</span><span class="logo-text">DOODLEBOX</span></div>
+        <p class="about">Gifts, décor &amp; more. Handmade hampers and little joys, curated with love to make your everyday extra special.</p>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="#shop">Festive hampers</a></li>
+          <li><a href="#shop">Candle bouquets</a></li>
+          <li><a href="#shop">Hair accessories</a></li>
+          <li><a href="#shop">Stationery</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Help</h4>
+        <ul>
+          <li><a href="#build">Build a hamper</a></li>
+          <li><a href="#bulk">Bulk orders</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Say hello</h4>
+        <ul>
+          <li><a data-wa="Hi Doodlebox! 👋" href="#">WhatsApp: +91 70566 46639</a></li>
+          <li><a href="tel:+917056646639">Call: +91 70566 46639</a></li>
+          <li><a href="https://www.instagram.com/doodlebox.co.in/" target="_blank" rel="noopener">Instagram: @doodlebox.co.in</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="yr"></span> Doodlebox · doodlebox.co.in</span>
+      <span>Little boxes, big happiness ♡</span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" data-wa="Hi Doodlebox! 👋 I saw your website and I'd like to order a hamper." href="#" aria-label="Chat with Doodlebox on WhatsApp"><svg><use href="#i-wa"/></svg><span>Chat with us</span></a>
+
+<script>
+  const WA_NUMBER = "917056646639";
+  const waLink = (text) => `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
+
+  // Every element with data-wa becomes a WhatsApp link with that message
+  document.querySelectorAll("[data-wa]").forEach(a => {
+    a.href = waLink(a.dataset.wa);
+    a.target = "_blank";
+    a.rel = "noopener";
+  });
+
+  // Photo slots: drop photos/<name>.jpg (or .jpeg/.png/.webp) and it replaces the placeholder
+  const EXTS = ["jpg","jpeg","png","webp"];
+  document.querySelectorAll("[data-photo]").forEach(box => {
+    const img = new Image();
+    img.alt = box.dataset.alt || "";
+    img.loading = "lazy";
+    let i = 0;
+    img.onload = () => { box.style.setProperty("--photo", `url("${img.src}")`); box.classList.add("has-photo"); };
+    img.onerror = () => { if (++i < EXTS.length) img.src = `photos/${box.dataset.photo}.${EXTS[i]}`; else img.remove(); };
+    img.src = `photos/${box.dataset.photo}.${EXTS[0]}`;
+    box.prepend(img);
+  });
+
+  // Category tabs
+  const tabs = document.querySelectorAll(".tab");
+  const cards = document.querySelectorAll(".card");
+  function showCat(cat){
+    tabs.forEach(t => t.setAttribute("aria-selected", t.dataset.tab === cat));
+    cards.forEach(c => {
+      c.hidden = cat !== "all" && c.dataset.cat !== cat;
+    });
+  }
+  tabs.forEach(t => t.addEventListener("click", () => showCat(t.dataset.tab)));
+  document.querySelectorAll(".occ[data-filter]").forEach(o =>
+    o.addEventListener("click", () => showCat(o.dataset.filter)));
+
+  // Hamper builder -> WhatsApp message
+  const form = document.getElementById("builder");
+  const msg = document.getElementById("msg");
+  const send = document.getElementById("sendBuilder");
+  function buildMessage(){
+    const v = (sel) => form.querySelector(sel)?.value || "";
+    const occ = v('input[name="occ"]:checked');
+    const budget = v('input[name="budget"]:checked');
+    const items = [...form.querySelectorAll('input[name="items"]:checked')].map(i => i.value);
+    const qty = v("#qty");
+    const date = v("#date");
+    const city = v("#city").trim();
+    const name = v("#name").trim();
+    const note = v("#note").trim();
+    let lines = ["Hi Doodlebox! 👋 I'd like a custom hamper."];
+    lines.push("");
+    lines.push(`🎉 Occasion: ${occ}`);
+    lines.push(`💰 Budget per hamper: ${budget}`);
+    if (items.length) lines.push(`🎁 Inside: ${items.join(", ")}`);
+    lines.push(`📦 Quantity: ${qty || 1}`);
+    if (date) lines.push(`📅 Needed by: ${new Date(date + "T00:00").toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"})}`);
+    if (city) lines.push(`📍 Delivery city: ${city}`);
+    if (note) lines.push(`📝 Note: ${note}`);
+    if (name) { lines.push(""); lines.push(`— ${name}`); }
+    const text = lines.join("\n");
+    msg.textContent = text;
+    send.href = waLink(text);
+  }
+  form.addEventListener("input", buildMessage);
+  form.addEventListener("change", buildMessage);
+  buildMessage();
+
+  // Mobile menu
+  const toggle = document.querySelector(".menu-toggle");
+  const links = document.getElementById("navlinks");
+  toggle.addEventListener("click", () => {
+    const open = links.classList.toggle("open");
+    toggle.setAttribute("aria-expanded", open);
+  });
+  links.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
+    links.classList.remove("open"); toggle.setAttribute("aria-expanded", false);
+  }));
+
+  document.getElementById("yr").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
