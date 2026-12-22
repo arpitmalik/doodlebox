@@ -115,7 +115,7 @@ if (leftover) throw new Error("Unfilled template slots: " + [...new Set(leftover
 await rm(OUT, { recursive: true, force: true });
 await mkdir(path.join(OUT, "photos/w"), { recursive: true });
 await writeFile(path.join(OUT, "index.html"), html);
-for (const f of ["favicon.png", "favicon-48.png", "apple-touch-icon.png", "logo.png", "icon-512.png", ".nojekyll"]) {
+for (const f of ["favicon.png", "favicon-48.png", "apple-touch-icon.png", "logo.png", "icon-512.png", "share-card.jpg", ".nojekyll"]) {
   if (existsSync(path.join(ROOT, f))) await cp(path.join(ROOT, f), path.join(OUT, f));
 }
 if (existsSync(path.join(ROOT, "CNAME"))) await cp(path.join(ROOT, "CNAME"), path.join(OUT, "CNAME"));
