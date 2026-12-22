@@ -1,36 +1,4 @@
 {
-  "announcement": {
-    "emoji": "🪁",
-    "highlight": "Lohri hampers are here.",
-    "text": "Book early for return favours · Pan-India shipping"
-  },
-  "contact": {
-    "whatsapp": "917056646639",
-    "call": "919818330801",
-    "instagram": "doodlebox.co.in"
-  },
-  "hero": [
-    {
-      "photo": "/photos/w/hero-1.jpg",
-      "photo_alt": "Lohri tokri truck hamper",
-      "label": "Lohri Tokri Truck"
-    },
-    {
-      "photo": "/photos/w/hero-2.jpg",
-      "photo_alt": "Teddy and rose candle bouquet",
-      "label": "Candle & Teddy Bouquet"
-    },
-    {
-      "photo": "/photos/w/hero-3.jpg",
-      "photo_alt": "Patang kite hamper",
-      "label": "Patang Hamper"
-    },
-    {
-      "photo": "/photos/w/hero-4.jpg",
-      "photo_alt": "Lohri truck tray hamper",
-      "label": "Lohri Truck Tray"
-    }
-  ],
   "products": [
     {
       "title": "Tokri Truck Hamper",
@@ -221,8 +189,45 @@
       "badge": "",
       "whatsapp_message": "Hi Doodlebox! 👋 I'm interested in the Kanjak Hamper. Please share price and details.",
       "show": true
+    },
+    {
+      "title": "Valentine candle bouquet",
+      "category": "candle",
+      "description": "Includes Teddy Candles , Daisy Candles , Rose Candles , Gypsum.",
+      "photo": "/photos/w/28FC8B4C-69E1-4155-937D-4865898154E2.JPG",
+      "photo_alt": "Valentine Candle bouquet",
+      "badge": "LOVED",
+      "whatsapp_message": "",
+      "show": true
     }
   ],
+  "hero": [
+    {
+      "label": "Lohri Tokri Truck",
+      "photo": "/photos/w/hero-1.jpg",
+      "photo_alt": "Lohri tokri truck hamper"
+    },
+    {
+      "label": "Candle & Teddy Bouquet",
+      "photo": "/photos/w/hero-2.jpg",
+      "photo_alt": "Teddy and rose candle bouquet"
+    },
+    {
+      "label": "Patang Hamper",
+      "photo": "/photos/w/hero-3.jpg",
+      "photo_alt": "Patang kite hamper"
+    },
+    {
+      "label": "Lohri Truck Tray",
+      "photo": "/photos/w/hero-4.jpg",
+      "photo_alt": "Lohri truck tray hamper"
+    }
+  ],
+  "announcement": {
+    "emoji": "🪁",
+    "highlight": "Lohri hampers are here.",
+    "text": "Book early for return favours · Pan-India shipping"
+  },
   "instagram": [
     {
       "photo": "/photos/w/insta-1.jpg"
@@ -256,5 +261,10 @@
       "quote": "We needed 40 Kanjak hampers at short notice and Doodlebox made each one with so much care. The little girls loved the hair clips and stationery.",
       "name": "Komal Dhingra"
     }
-  ]
+  ],
+  "contact": {
+    "whatsapp": "917056646639",
+    "call": "919818330801",
+    "instagram": "doodlebox.co.in"
+  }
 }
