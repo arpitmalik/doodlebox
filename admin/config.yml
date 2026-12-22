@@ -1,0 +1,99 @@
+# Doodlebox admin: edits content/site.json; photos upload to photos/w/
+backend:
+  name: github
+  repo: arpitmalik/doodlebox
+  branch: main
+  base_url: https://doodlebox-auth.arpitmalik04.workers.dev
+  commit_messages:
+    update: "Admin: update {{slug}}"
+
+media_folder: photos/w
+public_folder: /photos/w
+site_url: https://arpitmalik.github.io/doodlebox/
+display_url: https://arpitmalik.github.io/doodlebox/
+logo_url: /doodlebox/logo.png
+
+collections:
+  - name: website
+    label: Website
+    icon: storefront
+    files:
+      - name: home
+        label: Products & homepage
+        file: content/site.json
+        format: json
+        fields:
+          - label: Products
+            name: products
+            widget: list
+            summary: "{{fields.title}} · {{fields.category}}"
+            hint: Drag to reorder. Turn off "Show on website" to hide a product without deleting it.
+            fields:
+              - { label: Name, name: title, widget: string }
+              - label: Category (filter tab)
+                name: category
+                widget: select
+                options:
+                  - { label: Lohri, value: lohri }
+                  - { label: Festive, value: festive }
+                  - { label: Candle Bouquets, value: candle }
+                  - { label: Little Joys, value: little }
+              - { label: Description, name: description, widget: text }
+              - { label: Photo, name: photo, widget: image, hint: "Square photos look best. Big photos are shrunk automatically." }
+              - { label: Photo description (for Google and screen readers), name: photo_alt, widget: string, required: false }
+              - label: Badge
+                name: badge
+                widget: select
+                required: false
+                default: ""
+                options:
+                  - { label: None, value: "" }
+                  - { label: BESTSELLER, value: BESTSELLER }
+                  - { label: NEW, value: NEW }
+                  - { label: LOVED, value: LOVED }
+              - { label: WhatsApp message (optional), name: whatsapp_message, widget: string, required: false, hint: "Leave empty to use: I'm interested in the <name>." }
+              - { label: Show on website, name: show, widget: boolean, default: true }
+
+          - label: Featured at the top (4 tiles)
+            name: hero
+            widget: list
+            min: 4
+            max: 4
+            summary: "{{fields.label}}"
+            hint: "Tile 1 is the tall one on the left, 2 and 3 are the small ones, 4 is the wide one at the bottom."
+            fields:
+              - { label: Label, name: label, widget: string }
+              - { label: Photo, name: photo, widget: image }
+              - { label: Photo description, name: photo_alt, widget: string, required: false }
+
+          - label: Announcement bar
+            name: announcement
+            widget: object
+            fields:
+              - { label: Emoji, name: emoji, widget: string, required: false }
+              - { label: Bold part, name: highlight, widget: string }
+              - { label: Rest of the text, name: text, widget: string }
+
+          - label: Instagram strip (6 photos)
+            name: instagram
+            widget: list
+            min: 6
+            max: 6
+            fields:
+              - { label: Photo, name: photo, widget: image }
+
+          - label: Testimonials
+            name: testimonials
+            widget: list
+            summary: "{{fields.name}}"
+            fields:
+              - { label: Quote, name: quote, widget: text }
+              - { label: Name, name: name, widget: string }
+
+          - label: Contact numbers
+            name: contact
+            widget: object
+            fields:
+              - { label: WhatsApp number (with 91), name: whatsapp, widget: string }
+              - { label: Call number (with 91), name: call, widget: string }
+              - { label: Instagram handle, name: instagram, widget: string }
