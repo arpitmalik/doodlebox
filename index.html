@@ -36,11 +36,12 @@
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
+  p{text-wrap:pretty}
   body{font-family:"DM Sans",system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
   img{max-width:100%;display:block}
   a{color:inherit;text-decoration:none}
   .wrap{max-width:1180px;margin:0 auto;padding:0 22px}
-  h1,h2,h3{font-family:"Cormorant Garamond",serif;font-weight:600;line-height:1.1;color:var(--rose-dark)}
+  h1,h2,h3{text-wrap:balance;font-family:"Cormorant Garamond",serif;font-weight:600;line-height:1.1;color:var(--rose-dark)}
   .script{font-family:"Pinyon Script",cursive;font-weight:400;color:var(--gold-text)}
   .eyebrow{font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-text);font-weight:600}
 
@@ -127,7 +128,7 @@
 
   /* occasions */
   .occasions{padding:30px 0 10px}
-  .occ-row{display:flex;gap:14px;overflow-x:auto;padding:6px 2px 14px;scrollbar-width:none}
+  .occ-row{display:flex;gap:14px;overflow-x:auto;padding:6px 6px 14px;scrollbar-width:none}
   .occ-row::-webkit-scrollbar{display:none}
   .occ{flex:none;display:flex;align-items:center;gap:10px;padding:12px 20px;border-radius:999px;background:#fff;border:1px solid var(--line);font-weight:500;font-size:.95rem;white-space:nowrap;transition:border-color .15s,background .15s}
   .occ:hover{border-color:var(--rose);background:var(--blush)}
@@ -136,9 +137,9 @@
   /* product grid */
   .tabs{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-bottom:38px}
   .tab{padding:10px 20px;border-radius:999px;border:1px solid var(--line);background:#fff;font:inherit;font-weight:500;color:var(--ink-soft);cursor:pointer}
-  .tab[aria-selected="true"]{background:var(--rose-dark);color:#fff;border-color:var(--rose-dark)}
+  .tab[aria-pressed="true"]{background:var(--rose-dark);color:#fff;border-color:var(--rose-dark)}
   .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:40px 24px}
-  .card{position:relative;background:#fff;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .28s cubic-bezier(.2,.7,.3,1),box-shadow .28s;will-change:transform}
+  .card{position:relative;background:#fff;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .28s cubic-bezier(.2,.7,.3,1),box-shadow .28s}
   @media (hover:hover){
     .card:hover,.card:focus-within{transform:scale(1.05);z-index:5;box-shadow:0 24px 50px -18px rgba(58,34,48,.35)}
   }
@@ -171,10 +172,14 @@
   .chip input{position:absolute;opacity:0;pointer-events:none}
   .chip span{display:inline-block;padding:9px 16px;border-radius:999px;border:1px solid var(--line);font-size:.9rem;cursor:pointer;transition:all .15s;user-select:none}
   .chip input:checked+span{background:var(--rose-dark);border-color:var(--rose-dark);color:#fff}
+  a:focus-visible,button:focus-visible,summary:focus-visible,.card:focus-within .btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:999px}
+  summary:focus-visible{border-radius:8px}
+  .insta-grid a:focus-visible,.collage .ph:focus-visible{border-radius:var(--radius)}
   .chip input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
   .row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
   input[type=text],input[type=date],input[type=number],textarea{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font:inherit;background:var(--cream);color:var(--ink)}
   textarea{min-height:80px;resize:vertical}
+  ::placeholder{color:var(--ink-soft);opacity:1}
   input:focus,textarea:focus{outline:2px solid var(--gold-soft);border-color:var(--gold)}
   .preview{background:var(--cream);border-radius:20px;padding:28px;border:1px dashed var(--gold-soft);display:flex;flex-direction:column}
   .preview h3{font-size:1.5rem;margin-bottom:6px}
@@ -216,7 +221,7 @@
   /* footer */
   footer{background:var(--ink);color:#E9D9DF;padding:70px 0 30px}
   .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:40px}
-  footer h4{font-family:"Cormorant Garamond",serif;font-size:1.3rem;color:#fff;margin-bottom:14px;font-weight:600}
+  footer .foot-h{font-family:"Cormorant Garamond",serif;font-size:1.3rem;color:#fff;margin-bottom:14px;font-weight:600}
   footer ul{list-style:none;display:grid;gap:8px;font-size:.93rem}
   footer a:hover{color:#fff}
   footer .logo-text{color:#fff}
@@ -309,9 +314,9 @@
       <a href="#faq">FAQ</a>
     </nav>
     <div class="nav-cta">
-      <a class="icon-btn" href="https://www.instagram.com/doodlebox.co.in/" target="_blank" rel="noopener" aria-label="Doodlebox on Instagram"><svg><use href="#i-ig"/></svg></a>
-      <a class="btn btn-wa" data-wa="Hi Doodlebox! 👋 I'd like to know more about your gift hampers." href="#"><svg><use href="#i-wa"/></svg><span>Order on WhatsApp</span></a>
-      <button class="icon-btn menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="navlinks"><svg><use href="#i-menu"/></svg></button>
+      <a class="icon-btn" href="https://www.instagram.com/doodlebox.co.in/" target="_blank" rel="noopener" aria-label="Doodlebox on Instagram"><svg aria-hidden="true"><use href="#i-ig"/></svg></a>
+      <a class="btn btn-wa" data-wa="Hi Doodlebox! 👋 I'd like to know more about your gift hampers." href="#"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>Order on WhatsApp</span></a>
+      <button class="icon-btn menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="navlinks"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
     </div>
   </div>
 </header>
@@ -325,21 +330,21 @@
         <h1>Little boxes,<span class="script">big happiness</span></h1>
         <p class="lead">Festive hampers, candle bouquets, return favours and little joys. Each one is curated by hand and packed with love, for birthdays, weddings, Lohri, Diwali and every day in between.</p>
         <div class="hero-ctas">
-          <a class="btn btn-wa" data-wa="Hi Doodlebox! 👋 I'd like to order a gift hamper. Can you help me choose?" href="#"><svg><use href="#i-wa"/></svg>Order on WhatsApp</a>
+          <a class="btn btn-wa" data-wa="Hi Doodlebox! 👋 I'd like to order a gift hamper. Can you help me choose?" href="#"><svg aria-hidden="true"><use href="#i-wa"/></svg>Order on WhatsApp</a>
           <a class="btn btn-ghost" href="#shop">Browse hampers</a>
         </div>
         <div class="trust">
-          <span><svg><use href="#i-heart"/></svg>Handmade with love</span>
-          <span><svg><use href="#i-brush"/></svg>Fully customisable</span>
-          <span><svg><use href="#i-truck"/></svg>Ships across India</span>
+          <span><svg aria-hidden="true"><use href="#i-heart"/></svg>Handmade with love</span>
+          <span><svg aria-hidden="true"><use href="#i-brush"/></svg>Fully customisable</span>
+          <span><svg aria-hidden="true"><use href="#i-truck"/></svg>Ships across India</span>
         </div>
         <p class="hindi" style="margin-top:22px">“Khushiyan pack karte hain.”</p>
       </div>
       <div class="collage">
-        <div data-photo="hero-1" data-alt="Lohri tokri truck hamper" class="ph bg-lohri"><span class="ph-icon"><svg><use href="#i-truck"/></svg></span><strong>Lohri Tokri Truck</strong></div>
-        <div data-photo="hero-2" data-alt="Teddy and rose candle bouquet" class="ph bg-candle"><span class="ph-icon"><svg><use href="#i-candle"/></svg></span><strong>Candle &amp; Teddy Bouquet</strong></div>
-        <div data-photo="hero-3" data-alt="Patang kite hamper" class="ph bg-kite"><span class="ph-icon"><svg><use href="#i-kite"/></svg></span><strong>Patang Hamper</strong></div>
-        <div data-photo="hero-4" data-alt="Lohri truck tray hamper" class="ph bg-potli"><span class="ph-icon"><svg><use href="#i-gift"/></svg></span><strong>Lohri Truck Tray</strong></div>
+        <div data-photo="hero-1" data-alt="Lohri tokri truck hamper" class="ph bg-lohri"><span class="ph-icon"><svg aria-hidden="true"><use href="#i-truck"/></svg></span><strong>Lohri Tokri Truck</strong></div>
+        <div data-photo="hero-2" data-alt="Teddy and rose candle bouquet" class="ph bg-candle"><span class="ph-icon"><svg aria-hidden="true"><use href="#i-candle"/></svg></span><strong>Candle &amp; Teddy Bouquet</strong></div>
+        <div data-photo="hero-3" data-alt="Patang kite hamper" class="ph bg-kite"><span class="ph-icon"><svg aria-hidden="true"><use href="#i-kite"/></svg></span><strong>Patang Hamper</strong></div>
+        <div data-photo="hero-4" data-alt="Lohri truck tray hamper" class="ph bg-potli"><span class="ph-icon"><svg aria-hidden="true"><use href="#i-gift"/></svg></span><strong>Lohri Truck Tray</strong></div>
       </div>
     </div>
   </section>
@@ -369,175 +374,175 @@
         <p>Every hamper can be changed to suit you: swap items, add a name, pick colours. Tap any hamper to ask about it on WhatsApp.</p>
       </div>
 
-      <div class="tabs" role="tablist">
-        <button class="tab" role="tab" aria-selected="true" data-tab="all">All</button>
-        <button class="tab" role="tab" aria-selected="false" data-tab="lohri">Lohri</button>
-        <button class="tab" role="tab" aria-selected="false" data-tab="festive">Festive</button>
-        <button class="tab" role="tab" aria-selected="false" data-tab="candle">Candle Bouquets</button>
-        <button class="tab" role="tab" aria-selected="false" data-tab="little">Little Joys</button>
+      <div class="tabs" role="group" aria-label="Filter hampers by type">
+        <button type="button" class="tab" aria-pressed="true" data-tab="all">All</button>
+        <button type="button" class="tab" aria-pressed="false" data-tab="lohri">Lohri</button>
+        <button type="button" class="tab" aria-pressed="false" data-tab="festive">Festive</button>
+        <button type="button" class="tab" aria-pressed="false" data-tab="candle">Candle Bouquets</button>
+        <button type="button" class="tab" aria-pressed="false" data-tab="little">Little Joys</button>
       </div>
 
       <div class="grid" id="grid">
         <article class="card" data-cat="lohri">
-          <div data-photo="tokri-truck" data-alt="Tokri Truck Hamper" class="ph bg-lohri"><span class="tag">BESTSELLER</span><span class="ph-icon"><svg><use href="#i-truck"/></svg></span></div>
+          <div data-photo="tokri-truck" data-alt="Tokri Truck Hamper" class="ph bg-lohri"><span class="tag">BESTSELLER</span><span class="ph-icon"><svg aria-hidden="true"><use href="#i-truck"/></svg></span></div>
           <div class="card-body">
             <h3>Tokri Truck Hamper</h3>
             <p>A hand-decorated Punjabi truck, loaded with gachak, rewri, popcorn and moongfali.</p>
             <div class="price">Price on WhatsApp</div>
-            <a class="btn btn-wa" data-wa="Hi Doodlebox! 👋 I'm interested in the Tokri Truck Hamper (Lohri). Please share price and details." href="#"><svg><use href="#i-wa"/></svg>Ask on WhatsApp</a>
+            <a class="btn btn-wa" data-wa="Hi Doodlebox! 👋 I'm interested in the Tokri Truck Hamper (Lohri). Please share price and details." href="#"><svg aria-hidden="true"><use href="#i-wa"/></svg>Ask on WhatsApp</a>
           </div>
         </article>
         <article class="card" data-cat="lohri">
-          <div data-photo="patang" data-alt="Patang Hamper" class="ph bg-kite"><span class="ph-icon"><svg><use href="#i-kite"/></svg></span></div>
+          <div data-photo="patang" data-alt="Patang Hamper" class="ph bg-kite"><span class="ph-icon"><svg aria-hidden="true"><use href="#i-kite"/></svg></span></div>
           <div class="card-body">
             <h3>Patang Hamper</h3>
             <p>A kite-shaped tray with four Lohri treats, finished with pom-poms and gota.</p>
             <div class="price">Price on WhatsApp</div>
-            <a class="btn btn-wa" data-wa="Hi Doodlebox! 👋 I'm interested in the Patang (Kite) Hamper. Please share price and details." href="#"><svg><use href="#i-wa"/></svg>Ask on WhatsApp</a>
+            <a class="btn btn-wa" data-wa="Hi Doodlebox! 👋 I'm interested in the Patang (Kite) Hamper. Please share price and details." href="#"><svg aria-hidden="true"><use href="#i-wa"/></svg>Ask on WhatsApp</a>
           </div>
         </article>
         <article class="card" data-cat="lohri">
-          <div data-photo="dhol" data-alt="Dhol Hamper" class="ph bg-dhol"><span class="tag">NEW</span><span class="ph-icon"><svg><use href="#i-gift"/></svg></span></div>
+          <div data-photo="dhol" data-alt="Dhol Hamper" class="ph bg-dhol"><span class="tag">NEW</span><span class="ph-icon"><svg aria-hidden="true"><use href="#i-gift"/></svg></span></div>
           <div class="card-body">
             <h3>Dhol Hamper</h3>
             <p>Mini dhols wrapped in sequins and tassels. A Punjabi touch for any celebration.</p>
             <div class="price">Price on WhatsApp</div>
-            <a class="btn btn-wa" data-wa="Hi Doodlebox! 👋 I'm interested in the Dhol Hamper. Please share price and details." href="#"><svg><use href="#i-wa"/></svg>Ask on WhatsApp</a>
+            <a class="btn btn-wa" data-wa="Hi Doodlebox! 👋 I'm interested in the Dhol Hamper. Please share price and details." href="#"><svg aria-hidden="true"><use href="#i-wa"/></svg>Ask on WhatsApp</a>
           </div>
         </article>
         <article class="card" data-cat="festive">
-          <div data-photo="christmas-hut" data-alt="Christmas Basket Hamper" class="ph bg-xmas"><span class="ph-icon"><svg><use href="#i-gift"/></svg></span></div>
+          <div data-photo="christmas-hut" data-alt="Christmas Basket Hamper" class="ph bg-xmas"><span class="ph-icon"><svg aria-hidden="true"><use href="#i-gift"/></svg></span></div>
           <div class="card-body">
             <h3>Christmas Basket Hamper</h3>
             <p>A woven basket of mini tree candles, a little Santa and festive treats, tied with a red bow.</p>
             <div class="price">Price on WhatsApp</div>
-            <a class="btn btn-wa" data-wa="Hi Doodlebox! 👋 I'm interested in the Christmas Basket Hamper. Please share details." href="#"><svg><use href="#i-wa"/></svg>Ask on WhatsApp</a>
+            <a class="btn btn-wa" data-wa="Hi Doodlebox! 👋 I'm interested in the Christmas Basket Hamper. Please share details." href="#"><svg aria-hidden="true"><use href="#i-wa"/></svg>Ask on WhatsApp</a>
           </div>
         </article>
         <article class="card" data-cat="festive">
-          <div data-photo="diwali-box" data-alt="Diwali Treat Box" class="ph bg-diwali"><span class="ph-icon"><svg><use href="#i-gift"/></svg></span></div>
+          <div data-photo="diwali-box" data-alt="Diwali Treat Box" class="ph bg-diwali"><span class="ph-icon"><svg aria-hidden="true"><use href="#i-gift"/></svg></span></div>
           <div class="card-body">
             <h3>Diwali Treat Box</h3>
             <p>Snacks, a cola, cookies, a diya and a Happy Diwali card in a festive red carry box.</p>
             <div class="price">Price on WhatsApp</div>
-            <a class="btn btn-wa" data-wa="Hi Doodlebox! 👋 I'm interested in the Diwali Treat Box. Please share details." href="#"><svg><use href="#i-wa"/></svg>Ask on WhatsApp</a>
+            <a class="btn btn-wa" data-wa="Hi Doodlebox! 👋 I'm interested in the Diwali Treat Box. Please share details." href="#"><svg aria-hidden="true"><use href="#i-wa"/></svg>Ask on WhatsApp</a>
           </div>
         </article>
         <article class="card" data-cat="festive">
-          <div data-photo="christmas-box" data-alt="Christmas Gift Box" class="ph bg-xmas"><span class="ph-icon"><svg><use href="#i-gift"/></svg></span></div>
+          <div data-photo="christmas-box" data-alt="Christmas Gift Box" class="ph bg-xmas"><span class="ph-icon"><svg aria-hidden="true"><use href="#i-gift"/></svg></span></div>
           <div class="card-body">
             <h3>Christmas Gift Box</h3>
             <p>A glowing red box with a Christmas mug, candle, Santa and cute keepsakes.</p>
             <div class="price">Price on WhatsApp</div>
-            <a class="btn btn-wa" data-wa="Hi Doodlebox! 👋 I'm interested in the Christmas Gift Box. Please share details." href="#"><svg><use href="#i-wa"/></svg>Ask on WhatsApp</a>
+            <a class="btn btn-wa" data-wa="Hi Doodlebox! 👋 I'm interested in the Christmas Gift Box. Please share details." href="#"><svg aria-hidden="true"><use href="#i-wa"/></svg>Ask on WhatsApp</a>
           </div>
         </article>
         <article class="card" data-cat="festive">
-          <div data-photo="christmas-candle" data-alt="Merry Christmas Pillar Candle" class="ph bg-xmas"><span class="ph-icon"><svg><use href="#i-candle"/></svg></span></div>
+          <div data-photo="christmas-candle" data-alt="Merry Christmas Pillar Candle" class="ph bg-xmas"><span class="ph-icon"><svg aria-hidden="true"><use href="#i-candle"/></svg></span></div>
           <div class="card-body">
             <h3>Merry Christmas Pillar Candle</h3>
             <p>A hand-painted festive pillar candle, wrapped and ready to gift.</p>
             <div class="price">Price on WhatsApp</div>
-            <a class="btn btn-wa" data-wa="Hi Doodlebox! 👋 I'm interested in the Merry Christmas Pillar Candle. Please share details." href="#"><svg><use href="#i-wa"/></svg>Ask on WhatsApp</a>
+            <a class="btn btn-wa" data-wa="Hi Doodlebox! 👋 I'm interested in the Merry Christmas Pillar Candle. Please share details." href="#"><svg aria-hidden="true"><use href="#i-wa"/></svg>Ask on WhatsApp</a>
           </div>
         </article>
         <article class="card" data-cat="festive">
-          <div data-photo="red-potli-urli" data-alt="Red Potli with Urli" class="ph bg-potli"><span class="ph-icon"><svg><use href="#i-candle"/></svg></span></div>
+          <div data-photo="red-potli-urli" data-alt="Red Potli with Urli" class="ph bg-potli"><span class="ph-icon"><svg aria-hidden="true"><use href="#i-candle"/></svg></span></div>
           <div class="card-body">
             <h3>Red Potli with Urli</h3>
             <p>A flower-shaped candle in a red potli on a brass urli. A warm Diwali gift.</p>
             <div class="price">Price on WhatsApp</div>
-            <a class="btn btn-wa" data-wa="Hi Doodlebox! 👋 I'm interested in the Red Potli with Urli. Please share details." href="#"><svg><use href="#i-wa"/></svg>Ask on WhatsApp</a>
+            <a class="btn btn-wa" data-wa="Hi Doodlebox! 👋 I'm interested in the Red Potli with Urli. Please share details." href="#"><svg aria-hidden="true"><use href="#i-wa"/></svg>Ask on WhatsApp</a>
           </div>
         </article>
         <article class="card" data-cat="festive">
-          <div data-photo="brass-urli-candles" data-alt="Brass Urli Candles" class="ph bg-diwali"><span class="ph-icon"><svg><use href="#i-candle"/></svg></span></div>
+          <div data-photo="brass-urli-candles" data-alt="Brass Urli Candles" class="ph bg-diwali"><span class="ph-icon"><svg aria-hidden="true"><use href="#i-candle"/></svg></span></div>
           <div class="card-body">
             <h3>Brass Urli Candles</h3>
             <p>A box of four flower-shaped candles in brass urlis.</p>
             <div class="price">Price on WhatsApp</div>
-            <a class="btn btn-wa" data-wa="Hi Doodlebox! 👋 I'm interested in the Brass Urli Candles. Please share price and details." href="#"><svg><use href="#i-wa"/></svg>Ask on WhatsApp</a>
+            <a class="btn btn-wa" data-wa="Hi Doodlebox! 👋 I'm interested in the Brass Urli Candles. Please share price and details." href="#"><svg aria-hidden="true"><use href="#i-wa"/></svg>Ask on WhatsApp</a>
           </div>
         </article>
         <article class="card" data-cat="candle">
-          <div data-photo="blush-candle-bouquet" data-alt="Teddy &amp; Rose Candle Bouquet" class="ph bg-candle"><span class="tag">LOVED</span><span class="ph-icon"><svg><use href="#i-candle"/></svg></span></div>
+          <div data-photo="blush-candle-bouquet" data-alt="Teddy &amp; Rose Candle Bouquet" class="ph bg-candle"><span class="tag">LOVED</span><span class="ph-icon"><svg aria-hidden="true"><use href="#i-candle"/></svg></span></div>
           <div class="card-body">
             <h3>Teddy &amp; Rose Candle Bouquet</h3>
             <p>Hand-poured teddy and rose candles with baby's breath, wrapped like a real bouquet.</p>
             <div class="price">Price on WhatsApp</div>
-            <a class="btn btn-wa" data-wa="Hi Doodlebox! 👋 I'm interested in the Teddy &amp; Rose Candle Bouquet. Please share details." href="#"><svg><use href="#i-wa"/></svg>Ask on WhatsApp</a>
+            <a class="btn btn-wa" data-wa="Hi Doodlebox! 👋 I'm interested in the Teddy &amp; Rose Candle Bouquet. Please share details." href="#"><svg aria-hidden="true"><use href="#i-wa"/></svg>Ask on WhatsApp</a>
           </div>
         </article>
         <article class="card" data-cat="candle">
-          <div data-photo="red-rose-candle-basket" data-alt="Teddy Candle Basket" class="ph bg-candle2"><span class="ph-icon"><svg><use href="#i-candle"/></svg></span></div>
+          <div data-photo="red-rose-candle-basket" data-alt="Teddy Candle Basket" class="ph bg-candle2"><span class="ph-icon"><svg aria-hidden="true"><use href="#i-candle"/></svg></span></div>
           <div class="card-body">
             <h3>Teddy Candle Basket</h3>
             <p>Red and pink teddy candles with roses and daisies in a woven basket with a handle.</p>
             <div class="price">Price on WhatsApp</div>
-            <a class="btn btn-wa" data-wa="Hi Doodlebox! 👋 I'm interested in the Teddy Candle Basket. Please share details." href="#"><svg><use href="#i-wa"/></svg>Ask on WhatsApp</a>
+            <a class="btn btn-wa" data-wa="Hi Doodlebox! 👋 I'm interested in the Teddy Candle Basket. Please share details." href="#"><svg aria-hidden="true"><use href="#i-wa"/></svg>Ask on WhatsApp</a>
           </div>
         </article>
         <article class="card" data-cat="candle">
-          <div data-photo="teddy-candle" data-alt="Teddy Candle" class="ph bg-candle"><span class="tag">NEW</span><span class="ph-icon"><svg><use href="#i-candle"/></svg></span></div>
+          <div data-photo="teddy-candle" data-alt="Teddy Candle" class="ph bg-candle"><span class="tag">NEW</span><span class="ph-icon"><svg aria-hidden="true"><use href="#i-candle"/></svg></span></div>
           <div class="card-body">
             <h3>Teddy Candle</h3>
             <p>A rose-textured teddy candle holding a heart. A little glow of love.</p>
             <div class="price">Price on WhatsApp</div>
-            <a class="btn btn-wa" data-wa="Hi Doodlebox! 👋 I'm interested in the Teddy Candle. Please share details." href="#"><svg><use href="#i-wa"/></svg>Ask on WhatsApp</a>
+            <a class="btn btn-wa" data-wa="Hi Doodlebox! 👋 I'm interested in the Teddy Candle. Please share details." href="#"><svg aria-hidden="true"><use href="#i-wa"/></svg>Ask on WhatsApp</a>
           </div>
         </article>
         <article class="card" data-cat="candle">
-          <div data-photo="rose-heart-candle" data-alt="Rose Heart Candle" class="ph bg-candle2"><span class="ph-icon"><svg><use href="#i-candle"/></svg></span></div>
+          <div data-photo="rose-heart-candle" data-alt="Rose Heart Candle" class="ph bg-candle2"><span class="ph-icon"><svg aria-hidden="true"><use href="#i-candle"/></svg></span></div>
           <div class="card-body">
             <h3>Rose Heart Candle</h3>
             <p>A rose-scented heart candle, made of tiny wax roses, on a wooden slice.</p>
             <div class="price">Price on WhatsApp</div>
-            <a class="btn btn-wa" data-wa="Hi Doodlebox! 👋 I'm interested in the Rose Heart Candle. Please share details." href="#"><svg><use href="#i-wa"/></svg>Ask on WhatsApp</a>
+            <a class="btn btn-wa" data-wa="Hi Doodlebox! 👋 I'm interested in the Rose Heart Candle. Please share details." href="#"><svg aria-hidden="true"><use href="#i-wa"/></svg>Ask on WhatsApp</a>
           </div>
         </article>
         <article class="card" data-cat="little">
-          <div data-photo="snack-jar-basket" data-alt="Snack Tokri" class="ph bg-jar"><span class="ph-icon"><svg><use href="#i-gift"/></svg></span></div>
+          <div data-photo="snack-jar-basket" data-alt="Snack Tokri" class="ph bg-jar"><span class="ph-icon"><svg aria-hidden="true"><use href="#i-gift"/></svg></span></div>
           <div class="card-body">
             <h3>Snack Tokri</h3>
             <p>Pringles, Nutella, cookies, chips and more in a printed tokri (10″ × 13″ × 2″).</p>
             <div class="price">Price on WhatsApp</div>
-            <a class="btn btn-wa" data-wa="Hi Doodlebox! 👋 I'm interested in the Snack Tokri. Please share details." href="#"><svg><use href="#i-wa"/></svg>Ask on WhatsApp</a>
+            <a class="btn btn-wa" data-wa="Hi Doodlebox! 👋 I'm interested in the Snack Tokri. Please share details." href="#"><svg aria-hidden="true"><use href="#i-wa"/></svg>Ask on WhatsApp</a>
           </div>
         </article>
         <article class="card" data-cat="little">
-          <div data-photo="hair-accessories" data-alt="Floral scrunchie on a hand-illustrated Ye Reshmi Zulfe display card" class="ph bg-hair"><span class="ph-icon"><svg><use href="#i-heart"/></svg></span></div>
+          <div data-photo="hair-accessories" data-alt="Floral scrunchie on a hand-illustrated Ye Reshmi Zulfe display card" class="ph bg-hair"><span class="ph-icon"><svg aria-hidden="true"><use href="#i-heart"/></svg></span></div>
           <div class="card-body">
             <h3>Floral Scrunchie</h3>
             <p>A floral scrunchie, presented on a hand-illustrated “Ye Reshmi Zulfe” display card, ready to gift.</p>
             <div class="price">Price on WhatsApp</div>
-            <a class="btn btn-wa" data-wa="Hi Doodlebox! 👋 I'm interested in the Floral Scrunchie. Please share price and details." href="#"><svg><use href="#i-wa"/></svg>Ask on WhatsApp</a>
+            <a class="btn btn-wa" data-wa="Hi Doodlebox! 👋 I'm interested in the Floral Scrunchie. Please share price and details." href="#"><svg aria-hidden="true"><use href="#i-wa"/></svg>Ask on WhatsApp</a>
           </div>
         </article>
         <article class="card" data-cat="little">
-          <div data-photo="christmas-bow-scrunchie" data-alt="Green satin bow scrunchie on a Christmas display card" class="ph bg-hair"><span class="tag">NEW</span><span class="ph-icon"><svg><use href="#i-heart"/></svg></span></div>
+          <div data-photo="christmas-bow-scrunchie" data-alt="Green satin bow scrunchie on a Christmas display card" class="ph bg-hair"><span class="tag">NEW</span><span class="ph-icon"><svg aria-hidden="true"><use href="#i-heart"/></svg></span></div>
           <div class="card-body">
             <h3>Christmas Bow Scrunchie</h3>
             <p>A green satin bow scrunchie on a festive hand-illustrated card, ready to gift.</p>
             <div class="price">Price on WhatsApp</div>
-            <a class="btn btn-wa" data-wa="Hi Doodlebox! 👋 I'm interested in the Christmas Bow Scrunchie. Please share price and details." href="#"><svg><use href="#i-wa"/></svg>Ask on WhatsApp</a>
+            <a class="btn btn-wa" data-wa="Hi Doodlebox! 👋 I'm interested in the Christmas Bow Scrunchie. Please share price and details." href="#"><svg aria-hidden="true"><use href="#i-wa"/></svg>Ask on WhatsApp</a>
           </div>
         </article>
         <article class="card" data-cat="little">
-          <div data-photo="stationery" data-alt="Kanjak Stationery Kit" class="ph bg-stat"><span class="ph-icon"><svg><use href="#i-brush"/></svg></span></div>
+          <div data-photo="stationery" data-alt="Kanjak Stationery Kit" class="ph bg-stat"><span class="ph-icon"><svg aria-hidden="true"><use href="#i-brush"/></svg></span></div>
           <div class="card-body">
             <h3>Kanjak Stationery Kit</h3>
             <p>A zip pouch with notebooks, pens, a sharpener and chocolates for little ones.</p>
             <div class="price">Price on WhatsApp</div>
-            <a class="btn btn-wa" data-wa="Hi Doodlebox! 👋 I'm interested in the Kanjak Stationery Kit. Please share price and details." href="#"><svg><use href="#i-wa"/></svg>Ask on WhatsApp</a>
+            <a class="btn btn-wa" data-wa="Hi Doodlebox! 👋 I'm interested in the Kanjak Stationery Kit. Please share price and details." href="#"><svg aria-hidden="true"><use href="#i-wa"/></svg>Ask on WhatsApp</a>
           </div>
         </article>
         <article class="card" data-cat="little">
-          <div data-photo="kanjak-cups" data-alt="Kanjak Hamper" class="ph bg-kanjak"><span class="ph-icon"><svg><use href="#i-heart"/></svg></span></div>
+          <div data-photo="kanjak-cups" data-alt="Kanjak Hamper" class="ph bg-kanjak"><span class="ph-icon"><svg aria-hidden="true"><use href="#i-heart"/></svg></span></div>
           <div class="card-body">
             <h3>Kanjak Hamper</h3>
             <p>A gift cup with a scrunchie, hair clips, stationery and chocolates for every kanya.</p>
             <div class="price">Price on WhatsApp</div>
-            <a class="btn btn-wa" data-wa="Hi Doodlebox! 👋 I'm interested in the Kanjak Hamper. Please share price and details." href="#"><svg><use href="#i-wa"/></svg>Ask on WhatsApp</a>
+            <a class="btn btn-wa" data-wa="Hi Doodlebox! 👋 I'm interested in the Kanjak Hamper. Please share price and details." href="#"><svg aria-hidden="true"><use href="#i-wa"/></svg>Ask on WhatsApp</a>
           </div>
         </article>
       </div>
@@ -554,8 +559,8 @@
       <form class="builder-box" id="builder" onsubmit="return false">
         <div>
           <div class="field">
-            <span>Occasion</span>
-            <div class="chips" data-name="occasion" data-single>
+            <span id="g-occ">Occasion</span>
+            <div class="chips" data-name="occasion" data-single role="radiogroup" aria-labelledby="g-occ">
               <label class="chip"><input type="radio" name="occ" value="Birthday" checked><span>Birthday</span></label>
               <label class="chip"><input type="radio" name="occ" value="Lohri"><span>Lohri</span></label>
               <label class="chip"><input type="radio" name="occ" value="Wedding"><span>Wedding</span></label>
@@ -566,8 +571,8 @@
             </div>
           </div>
           <div class="field">
-            <span>Budget per hamper</span>
-            <div class="chips">
+            <span id="g-budget">Budget per hamper</span>
+            <div class="chips" role="radiogroup" aria-labelledby="g-budget">
               <label class="chip"><input type="radio" name="budget" value="Under ₹500"><span>Under ₹500</span></label>
               <label class="chip"><input type="radio" name="budget" value="₹500–1,000" checked><span>₹500–1,000</span></label>
               <label class="chip"><input type="radio" name="budget" value="₹1,000–2,500"><span>₹1,000–2,500</span></label>
@@ -575,8 +580,8 @@
             </div>
           </div>
           <div class="field">
-            <span>What goes inside?</span>
-            <div class="chips">
+            <span id="g-items">What goes inside?</span>
+            <div class="chips" role="group" aria-labelledby="g-items">
               <label class="chip"><input type="checkbox" name="items" value="Candles"><span>🕯️ Candles</span></label>
               <label class="chip"><input type="checkbox" name="items" value="Chocolates"><span>🍫 Chocolates</span></label>
               <label class="chip"><input type="checkbox" name="items" value="Dry fruits"><span>🥜 Dry fruits</span></label>
@@ -601,7 +606,7 @@
           <h3>Your message</h3>
           <p style="color:var(--ink-soft);font-size:.9rem">This is what we'll receive on WhatsApp.</p>
           <div class="msg" id="msg" aria-live="polite"></div>
-          <a class="btn btn-wa" id="sendBuilder" href="#" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Send on WhatsApp</a>
+          <a class="btn btn-wa" id="sendBuilder" href="#" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Send on WhatsApp</a>
           <p class="small">Opens WhatsApp with this message ready to send.</p>
         </div>
       </form>
@@ -630,7 +635,7 @@
           <span class="script">for big celebrations</span>
           <h2>Return favours, Kanjak gifts &amp; corporate hampers</h2>
           <p>Ordering for a wedding, a birthday party, Lohri, Kanjak or your team? We make matching hampers in bulk, with your names, colours and theme.</p>
-          <a class="btn btn-wa" data-wa="Hi Doodlebox! 👋 I'd like a bulk order. Occasion: ___  Quantity: ___  Date needed: ___" href="#"><svg><use href="#i-wa"/></svg>Get a bulk quote</a>
+          <a class="btn btn-wa" data-wa="Hi Doodlebox! 👋 I'd like a bulk order. Occasion: ___  Quantity: ___  Date needed: ___" href="#"><svg aria-hidden="true"><use href="#i-wa"/></svg>Get a bulk quote</a>
         </div>
         <ul>
           <li><b>✦</b>Custom tags, names &amp; colours</li>
@@ -664,15 +669,15 @@
         <h2>Fresh from our <span class="script" style="font-size:1.1em">Instagram</span></h2>
       </div>
       <div class="insta-grid">
-        <a data-photo="insta-1" data-alt="Doodlebox on Instagram" class="ph bg-lohri" href="https://www.instagram.com/doodlebox.co.in/" target="_blank" rel="noopener"><span class="ph-icon"><svg><use href="#i-truck"/></svg></span></a>
-        <a data-photo="insta-2" data-alt="Doodlebox on Instagram" class="ph bg-kite" href="https://www.instagram.com/doodlebox.co.in/" target="_blank" rel="noopener"><span class="ph-icon"><svg><use href="#i-kite"/></svg></span></a>
-        <a data-photo="insta-3" data-alt="Doodlebox on Instagram" class="ph bg-candle" href="https://www.instagram.com/doodlebox.co.in/" target="_blank" rel="noopener"><span class="ph-icon"><svg><use href="#i-candle"/></svg></span></a>
-        <a data-photo="insta-4" data-alt="Doodlebox on Instagram" class="ph bg-xmas" href="https://www.instagram.com/doodlebox.co.in/" target="_blank" rel="noopener"><span class="ph-icon"><svg><use href="#i-gift"/></svg></span></a>
-        <a data-photo="insta-5" data-alt="Doodlebox on Instagram" class="ph bg-diwali" href="https://www.instagram.com/doodlebox.co.in/" target="_blank" rel="noopener"><span class="ph-icon"><svg><use href="#i-candle"/></svg></span></a>
-        <a data-photo="insta-6" data-alt="Doodlebox on Instagram" class="ph bg-jar" href="https://www.instagram.com/doodlebox.co.in/" target="_blank" rel="noopener"><span class="ph-icon"><svg><use href="#i-gift"/></svg></span></a>
+        <a data-photo="insta-1" data-alt="Doodlebox on Instagram" class="ph bg-lohri" aria-label="See this on Doodlebox Instagram" href="https://www.instagram.com/doodlebox.co.in/" target="_blank" rel="noopener"><span class="ph-icon"><svg aria-hidden="true"><use href="#i-truck"/></svg></span></a>
+        <a data-photo="insta-2" data-alt="Doodlebox on Instagram" class="ph bg-kite" aria-label="See this on Doodlebox Instagram" href="https://www.instagram.com/doodlebox.co.in/" target="_blank" rel="noopener"><span class="ph-icon"><svg aria-hidden="true"><use href="#i-kite"/></svg></span></a>
+        <a data-photo="insta-3" data-alt="Doodlebox on Instagram" class="ph bg-candle" aria-label="See this on Doodlebox Instagram" href="https://www.instagram.com/doodlebox.co.in/" target="_blank" rel="noopener"><span class="ph-icon"><svg aria-hidden="true"><use href="#i-candle"/></svg></span></a>
+        <a data-photo="insta-4" data-alt="Doodlebox on Instagram" class="ph bg-xmas" aria-label="See this on Doodlebox Instagram" href="https://www.instagram.com/doodlebox.co.in/" target="_blank" rel="noopener"><span class="ph-icon"><svg aria-hidden="true"><use href="#i-gift"/></svg></span></a>
+        <a data-photo="insta-5" data-alt="Doodlebox on Instagram" class="ph bg-diwali" aria-label="See this on Doodlebox Instagram" href="https://www.instagram.com/doodlebox.co.in/" target="_blank" rel="noopener"><span class="ph-icon"><svg aria-hidden="true"><use href="#i-candle"/></svg></span></a>
+        <a data-photo="insta-6" data-alt="Doodlebox on Instagram" class="ph bg-jar" aria-label="See this on Doodlebox Instagram" href="https://www.instagram.com/doodlebox.co.in/" target="_blank" rel="noopener"><span class="ph-icon"><svg aria-hidden="true"><use href="#i-gift"/></svg></span></a>
       </div>
       <div class="insta-cta">
-        <a class="btn btn-ghost" href="https://www.instagram.com/doodlebox.co.in/" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg>Follow @doodlebox.co.in</a>
+        <a class="btn btn-ghost" href="https://www.instagram.com/doodlebox.co.in/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-ig"/></svg>Follow @doodlebox.co.in</a>
       </div>
     </div>
   </section>
@@ -704,7 +709,7 @@
         <p class="about">Gifts, décor &amp; more. Handmade hampers and little joys, curated with love to make your everyday extra special.</p>
       </div>
       <div>
-        <h4>Shop</h4>
+        <h2 class="foot-h">Shop</h2>
         <ul>
           <li><a href="#shop">Festive hampers</a></li>
           <li><a href="#shop">Candle bouquets</a></li>
@@ -713,7 +718,7 @@
         </ul>
       </div>
       <div>
-        <h4>Help</h4>
+        <h2 class="foot-h">Help</h2>
         <ul>
           <li><a href="#build">Build a hamper</a></li>
           <li><a href="#bulk">Bulk orders</a></li>
@@ -721,7 +726,7 @@
         </ul>
       </div>
       <div>
-        <h4>Say hello</h4>
+        <h2 class="foot-h">Say hello</h2>
         <ul>
           <li><a data-wa="Hi Doodlebox! 👋" href="#">WhatsApp: +91 70566 46639</a></li>
           <li><a href="tel:+917056646639">Call: +91 70566 46639</a></li>
@@ -736,7 +741,7 @@
   </div>
 </footer>
 
-<a class="wa-float" data-wa="Hi Doodlebox! 👋 I saw your website and I'd like to order a hamper." href="#" aria-label="Chat with Doodlebox on WhatsApp"><svg><use href="#i-wa"/></svg><span>Chat with us</span></a>
+<a class="wa-float" data-wa="Hi Doodlebox! 👋 I saw your website and I'd like to order a hamper." href="#" aria-label="Chat with Doodlebox on WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>Chat with us</span></a>
 
 <script>
   const WA_NUMBER = "917056646639";
@@ -754,7 +759,8 @@
   document.querySelectorAll("[data-photo]").forEach(box => {
     const img = new Image();
     img.alt = box.dataset.alt || "";
-    img.loading = "lazy";
+    img.loading = box.closest(".collage") ? "eager" : "lazy";
+    if (box.closest(".collage")) img.fetchPriority = "high";
     let i = 0;
     img.onload = () => { box.style.setProperty("--photo", `url("${img.src}")`); box.classList.add("has-photo"); };
     img.onerror = () => { if (++i < EXTS.length) img.src = `photos/${box.dataset.photo}.${EXTS[i]}`; else img.remove(); };
@@ -766,7 +772,7 @@
   const tabs = document.querySelectorAll(".tab");
   const cards = document.querySelectorAll(".card");
   function showCat(cat){
-    tabs.forEach(t => t.setAttribute("aria-selected", t.dataset.tab === cat));
+    tabs.forEach(t => t.setAttribute("aria-pressed", t.dataset.tab === cat));
     cards.forEach(c => {
       c.hidden = cat !== "all" && c.dataset.cat !== cat;
     });
