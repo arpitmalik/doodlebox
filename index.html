@@ -366,7 +366,7 @@
      "name": "How do I place an order?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Message us on WhatsApp at +91 70566 46639 or DM us on Instagram. Tell us the occasion, budget, quantity and date, and we'll take it from there."
+      "text": "Message or call us on +91 70566 46639, or DM us on Instagram. Tell us the occasion, budget, quantity and date, and we'll take it from there."
      }
     },
     {
@@ -638,6 +638,12 @@
   /* floating whatsapp */
   .wa-float{position:fixed;right:22px;bottom:22px;z-index:60;display:flex;align-items:center;gap:10px;background:var(--wa);color:#fff;padding:14px 20px 14px 16px;border-radius:999px;font-weight:600;box-shadow:0 10px 24px -8px rgba(58,34,48,.4);transition:transform .15s}
   .wa-float:hover{transform:scale(1.04)}
+  .call-float{position:fixed;right:22px;bottom:92px;z-index:60;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:var(--rose-dark);color:#fff;box-shadow:0 10px 24px -8px rgba(58,34,48,.45);transition:transform .15s}
+  .call-float:hover{transform:scale(1.06)}
+  .call-float svg{width:24px;height:24px}
+  .browse-link{align-self:center;font-weight:600;color:var(--rose-dark);text-decoration:underline;text-underline-offset:4px;padding:8px 4px}
+  .btn-call-light{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.7);margin-left:10px}
+  .btn-call-light:hover{background:#fff;color:var(--rose-dark)}
   .wa-float svg{width:26px;height:26px}
 
   /* responsive */
@@ -683,6 +689,8 @@
     .foot-grid{grid-template-columns:1fr}
     .wa-float span{display:none}
     .wa-float{padding:15px}
+    .call-float{bottom:86px;width:50px;height:50px}
+    .btn-call-light{margin:10px 0 0}
   }
   @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -702,6 +710,7 @@
     <symbol id="i-brush" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4l6 6-8 8-6-6z"/><path d="M6 12l-3 6 3 3 6-3"/></g></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12l4 4 10-10"/></symbol>
     <symbol id="i-heart" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M6.6 3.5h2.6l1.4 4.2-2 1.4a12.5 12.5 0 0 0 6.3 6.3l1.4-2 4.2 1.4v2.6A2.1 2.1 0 0 1 18.4 19.5 15 15 0 0 1 4.5 5.6 2.1 2.1 0 0 1 6.6 3.5Z"/></symbol>
     <symbol id="i-menu" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></symbol>
   </defs>
 </svg>
@@ -722,6 +731,7 @@
       <a href="#faq">FAQ</a>
     </nav>
     <div class="nav-cta">
+      <a class="icon-btn" href="tel:+917056646639" aria-label="Call Doodlebox on +91 70566 46639"><svg aria-hidden="true"><use href="#i-phone"/></svg></a>
       <a class="icon-btn" href="https://www.instagram.com/doodlebox.co.in/" target="_blank" rel="noopener" aria-label="Doodlebox on Instagram"><svg aria-hidden="true"><use href="#i-ig"/></svg></a>
       <a class="btn btn-wa" data-wa="Hi Doodlebox! 👋 I'd like to know more about your gift hampers." href="#"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>Order on WhatsApp</span></a>
       <button class="icon-btn menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="navlinks"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
@@ -739,7 +749,8 @@
         <p class="lead">Festive hampers, candle bouquets, return favours and little joys. Each one is curated by hand and packed with love, for birthdays, weddings, Lohri, Diwali and every day in between.</p>
         <div class="hero-ctas">
           <a class="btn btn-wa" data-wa="Hi Doodlebox! 👋 I'd like to order a gift hamper. Can you help me choose?" href="#"><svg aria-hidden="true"><use href="#i-wa"/></svg>Order on WhatsApp</a>
-          <a class="btn btn-ghost" href="#shop">Browse hampers</a>
+          <a class="btn btn-ghost" href="tel:+917056646639"><svg aria-hidden="true"><use href="#i-phone"/></svg>Call 70566 46639</a>
+          <a class="browse-link" href="#shop">Browse hampers →</a>
         </div>
         <div class="trust">
           <span><svg aria-hidden="true"><use href="#i-heart"/></svg>Handmade with love</span>
@@ -1044,6 +1055,7 @@
           <h2>Return favours, Kanjak gifts &amp; corporate hampers</h2>
           <p>Ordering for a wedding, a birthday party, Lohri, Kanjak or your team? We make matching hampers in bulk, with your names, colours and theme.</p>
           <a class="btn btn-wa" data-wa="Hi Doodlebox! 👋 I'd like a bulk order. Occasion: ___  Quantity: ___  Date needed: ___" href="#"><svg aria-hidden="true"><use href="#i-wa"/></svg>Get a bulk quote</a>
+          <a class="btn btn-call-light" href="tel:+917056646639"><svg aria-hidden="true"><use href="#i-phone"/></svg>Or call us</a>
         </div>
         <ul>
           <li><b>✦</b>Custom tags, names &amp; colours</li>
@@ -1106,7 +1118,7 @@
         <h2>Questions, answered</h2>
       </div>
       <div class="faq">
-        <details><summary>How do I place an order?</summary><p>Message us on WhatsApp at +91 70566 46639 or DM us on Instagram. Tell us the occasion, budget, quantity and date, and we'll take it from there.</p></details>
+        <details><summary>How do I place an order?</summary><p>Message or call us on +91 70566 46639, or DM us on Instagram. Tell us the occasion, budget, quantity and date, and we'll take it from there.</p></details>
         <details><summary>Can I customise a hamper?</summary><p>Yes, every hamper can be changed. Swap items, choose colours, add names or a personal note. Use “Build your own hamper” above to get started.</p></details>
         <details><summary>Do you deliver outside my city?</summary><p>Yes, we ship across India. Delivery time depends on your city, so ask us on WhatsApp for your pin code.</p></details>
         <details><summary>How early should I order?</summary><p>For single hampers, a few days ahead is usually enough. For bulk orders and festivals like Lohri and Diwali, please book early.</p></details>
@@ -1158,6 +1170,7 @@
   </div>
 </footer>
 
+<a class="call-float" href="tel:+917056646639" aria-label="Call Doodlebox on +91 70566 46639"><svg aria-hidden="true"><use href="#i-phone"/></svg></a>
 <a class="wa-float" data-wa="Hi Doodlebox! 👋 I saw your website and I'd like to order a hamper." href="#" aria-label="Chat with Doodlebox on WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>Chat with us</span></a>
 
 <script>
