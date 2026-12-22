@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://doodlebox.co.in/">
 <meta property="og:title" content="Doodlebox: handmade gift hampers & candle bouquets">
 <meta property="og:description" content="Festive hampers, candle bouquets, return favours and little joys, curated with love and shipped across India. Order on WhatsApp.">
-<meta property="og:image" content="https://doodlebox.co.in/photos/tokri-truck.jpg">
+<meta property="og:image" content="https://arpitmalik.github.io/doodlebox/photos/w/tokri-truck.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -763,8 +763,8 @@
     if (box.closest(".collage")) img.fetchPriority = "high";
     let i = 0;
     img.onload = () => { box.style.setProperty("--photo", `url("${img.src}")`); box.classList.add("has-photo"); };
-    img.onerror = () => { if (++i < EXTS.length) img.src = `photos/${box.dataset.photo}.${EXTS[i]}`; else img.remove(); };
-    img.src = `photos/${box.dataset.photo}.${EXTS[0]}`;
+    img.onerror = () => { if (++i < EXTS.length) img.src = `photos/w/${box.dataset.photo}.${EXTS[i]}`; else img.remove(); };
+    img.src = `photos/w/${box.dataset.photo}.${EXTS[0]}`;
     box.prepend(img);
   });
 
