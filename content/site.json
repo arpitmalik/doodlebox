@@ -209,6 +209,16 @@
       "badge": "NEW",
       "whatsapp_message": "",
       "show": true
+    },
+    {
+      "title": "Jute bag lohri",
+      "category": "lohri",
+      "description": "Jute bag lohri with edibles ( Moongfali , Rewdi , Fulle  )",
+      "photo": "/photos/w/6688E4D7-3DCC-48E3-99C2-FDAB749EA6A6.png",
+      "photo_alt": "Lohri jute bag",
+      "badge": "NEW",
+      "whatsapp_message": "",
+      "show": true
     }
   ],
   "hero": [
