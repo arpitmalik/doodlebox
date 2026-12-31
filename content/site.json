@@ -219,6 +219,16 @@
       "badge": "NEW",
       "whatsapp_message": "",
       "show": true
+    },
+    {
+      "title": "Birthday Surprise Box",
+      "category": "little",
+      "description": "Birthday surprise box for your loved ones.",
+      "photo": "/photos/w/4113DD3E-501B-407E-8DCC-499C298D9A48.png",
+      "photo_alt": "Birthday surprise box",
+      "badge": "BESTSELLER",
+      "whatsapp_message": "",
+      "show": true
     }
   ],
   "hero": [
