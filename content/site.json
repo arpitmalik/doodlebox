@@ -229,6 +229,16 @@
       "badge": "BESTSELLER",
       "whatsapp_message": "",
       "show": true
+    },
+    {
+      "title": "Birthday Surprise box",
+      "category": "little",
+      "description": "Happy Birthday Surprise box with marquee letter, bouquet & a customised cake.",
+      "photo": "/photos/w/10941356-5635-4F05-919F-5C7795A6B35F.png",
+      "photo_alt": "",
+      "badge": "",
+      "whatsapp_message": "",
+      "show": true
     }
   ],
   "hero": [
