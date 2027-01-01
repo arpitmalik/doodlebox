@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-IN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -167,6 +167,7 @@
   .card-body{padding:18px 18px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
   .card .tag{position:absolute;top:12px;left:12px;background:#fff;color:var(--rose-dark);font-size:.72rem;font-weight:700;padding:4px 10px;border-radius:999px;letter-spacing:.04em}
   .card h3{font-size:1.5rem;line-height:1.15}
+  .card .card-h{font-size:1.5rem;line-height:1.15}
   .card p{font-size:.92rem;line-height:1.55;color:var(--ink-soft);flex:1}
   .card .price{font-size:.88rem;font-weight:600;color:var(--gold-text);margin-top:4px}
   .card .btn{margin-top:12px;justify-content:center;padding:11px 16px;font-size:.9rem}
@@ -296,7 +297,7 @@
     header img.mono{width:46px;height:46px}
     .grid{grid-template-columns:repeat(2,1fr);gap:12px}
     .card-body{padding:12px 10px 12px;gap:4px}
-    .card h3{font-size:1.12rem}
+    .card h3,.card .card-h{font-size:1.12rem}
     .card p{font-size:.8rem;line-height:1.45}
     .card .price{font-size:.76rem}
     .card .tag{font-size:.7rem;padding:3px 8px;top:8px;left:8px}
@@ -392,9 +393,9 @@
         <a class="occ" role="listitem" href="#shop" data-filter="candle"><i>🎂</i>Birthdays</a>
         <a class="occ" role="listitem" href="#shop" data-filter="candle"><i>💍</i>Weddings</a>
         <a class="occ" role="listitem" href="#shop" data-filter="candle"><i>🍼</i>Baby Showers</a>
-        <a class="occ" role="listitem" href="#bulk"><i>🌸</i>Kanjak Gifts</a>
-        <a class="occ" role="listitem" href="#bulk"><i>🎁</i>Return Favours</a>
-        <a class="occ" role="listitem" href="#bulk"><i>💼</i>Corporate</a>
+        <a class="occ" role="listitem" href="/kanjak-gifts/"><i>🌸</i>Kanjak Gifts</a>
+        <a class="occ" role="listitem" href="/return-gifts-corporate-hampers/"><i>🎁</i>Return Favours</a>
+        <a class="occ" role="listitem" href="/return-gifts-corporate-hampers/"><i>💼</i>Corporate</a>
       </div>
     </div>
   </div>
@@ -586,10 +587,7 @@
       <div>
         <h2 class="foot-h">Shop</h2>
         <ul>
-          <li><a href="#shop">Festive hampers</a></li>
-          <li><a href="#shop">Candle bouquets</a></li>
-          <li><a href="#shop">Hair accessories</a></li>
-          <li><a href="#shop">Stationery</a></li>
+{{SHOP_LINKS}}
         </ul>
       </div>
       <div>
